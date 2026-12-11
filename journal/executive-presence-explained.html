@@ -27,6 +27,22 @@
   <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Serif+TC:wght@300;400&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../v5.css?v=202608021800" />
   <link rel="stylesheet" href="../sub.css?v=202611281800" />
+  <style>
+    /* 文末下一步區塊（深色專欄版）2026-12-11 */
+    .jnext { margin-top: clamp(2.5rem, 6vh, 4rem); padding-top: 1.8rem; border-top: 1px solid var(--gold); }
+    .jnext-label { font-family: var(--serif-en); font-size: 0.78rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold-light); margin: 0 0 0.8rem; }
+    .jnext h2 { font-family: var(--serif-tc); font-weight: 400; font-size: clamp(1.25rem, 2.6vw, 1.5rem); line-height: 1.6; color: var(--paper); margin: 0 0 1.4rem; text-wrap: balance; }
+    .jnext-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; }
+    .jnext-card { display: flex; flex-direction: column; gap: 0.7rem; padding: 1.5rem 1.4rem; background: rgba(255,255,255,0.03); border: 1px solid var(--hairline); text-decoration: none; transition: border-color 0.3s; }
+    .jnext-card:hover { border-color: var(--gold); }
+    .jnext-card .ct { margin: 0; font-family: var(--serif-tc); font-size: 1.1rem; color: var(--paper); }
+    .jnext-card p { margin: 0; font-size: 0.95rem; line-height: 1.9; color: var(--paper-dim); }
+    .jnext-card .go { margin-top: auto; padding-top: 0.4rem; font-size: 0.85rem; letter-spacing: 0.08em; color: var(--gold-light); }
+    .jnext-line { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.4rem; margin-top: 1.6rem; }
+    .jnext-line p { margin: 0; flex: 1 1 20rem; font-size: 0.95rem; line-height: 1.9; color: var(--paper-dim); }
+    .jnext-btn { display: inline-block; padding: 0.8rem 1.7rem; border: 1px solid var(--gold); color: var(--gold-light); text-decoration: none; font-size: 0.9rem; letter-spacing: 0.12em; transition: background 0.3s, color 0.3s; }
+    .jnext-btn:hover { background: var(--gold); color: var(--ink); }
+  </style>
 </head>
 <body>
 
@@ -152,7 +168,15 @@
 
       </div>
 
-      <p class="rv" style="margin-top: 2.5rem; font-size: 1rem; line-height: 1.8; color: var(--muted-bright);">讀完想知道自己現在的狀態？可以先做一份<a href="/scan/?src=web_journal" style="color: var(--gold-light);">免費 AI 視覺定位快診</a>，不用上傳照片，幾分鐘看見現在的你和想被看見的樣子差在哪裡。</p>
+      <section class="jnext rv" aria-labelledby="jnext-h">
+        <p class="jnext-label">下一步 · Next</p>
+        <h2 id="jnext-h">想讓穿著和形象照跟上現在的職位？</h2>
+        <div class="jnext-grid">
+          <a class="jnext-card" href="../a-voir.html"><p class="ct">先從角色定位開始</p><p>À Voir 角色定位諮詢 NT$6,800，線上或到台中勤美店都可以。我們會從你的工作和常出現的場合聊起，整理出什麼場合該呈現什麼、配色往哪個方向走、哪些單品值得投資，之後挑衣服就有依據。</p><span class="go">了解角色定位諮詢 →</span></a>
+          <a class="jnext-card" href="../signature.html"><p class="ct">服裝、妝髮到形象照一起規劃</p><p>商業視覺整合企劃從你現在的角色和照片用途出發，由同一個團隊依你的身形找實際款式、安排試穿，再接著妝髮和拍攝，不用自己分頭找人。費用依範圍提案。</p><span class="go">了解商業視覺整合企劃 →</span></a>
+        </div>
+        <div class="jnext-line"><p>不確定從哪一項開始，可以先用 LINE 說說你現在的職位和接下來要面對的場合，我們再建議適合的起點。</p><a class="jnext-btn" href="https://lin.ee/wINWAGj" target="_blank" rel="noopener">LINE 聊聊</a></div>
+      </section>
 
       <div class="author-card rv">
         <picture>
@@ -170,7 +194,7 @@
         <p class="related-t">相關閱讀 · Related</p>
         <a href="executive-portrait-trust.html">企業主管形象照的信任訊號</a>
         <a href="which-version-of-you.html">先想清楚，要讓人看見哪一面</a>
-        <a href="positioning-decides-portrait.html">一張形象照，先決定角色，再決定畫面</a>
+        <a href="cxo-ceo-portrait-case.html">執行長的形象照，不一定要穿西裝</a>
       </div>
 
       <p class="rv" style="margin-top: 2.5rem;"><a href="/journal/" style="color: var(--muted-bright); font-size: 0.85rem; letter-spacing: 0.1em;">← 回到專欄</a></p>
@@ -203,7 +227,7 @@
     "author": {"@type": "Person", "@id": "https://chunen.tw/author/zoey-wu.html#zoey", "name": "吳惇恩", "alternateName": "Zoey Wu", "jobTitle": "Founder & Brand Director", "image": "https://chunen.tw/assets/images/zoey-author-640.jpg", "url": "https://chunen.tw/author/zoey-wu.html"},
     "publisher": {"@type": "Organization", "@id": "https://chunen.tw/#business", "name": "CHUN.EN 形象美學", "logo": {"@type": "ImageObject", "url": "https://chunen.tw/icon-512.png"}},
     "datePublished": "2026-07-18",
-    "dateModified": "2026-08-19",
+    "dateModified": "2026-12-11",
     "inLanguage": "zh-Hant-TW",
     "isPartOf": {"@id": "https://chunen.tw/#website"},
     "mainEntityOfPage": "https://chunen.tw/journal/executive-presence-explained.html"

@@ -27,6 +27,22 @@
   <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Serif+TC:wght@300;400&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../v5.css?v=202608021800" />
   <link rel="stylesheet" href="../sub.css?v=202611281800" />
+  <style>
+    /* 文末下一步區塊（深色專欄版）2026-12-11 */
+    .jnext { margin-top: clamp(2.5rem, 6vh, 4rem); padding-top: 1.8rem; border-top: 1px solid var(--gold); }
+    .jnext-label { font-family: var(--serif-en); font-size: 0.78rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold-light); margin: 0 0 0.8rem; }
+    .jnext h2 { font-family: var(--serif-tc); font-weight: 400; font-size: clamp(1.25rem, 2.6vw, 1.5rem); line-height: 1.6; color: var(--paper); margin: 0 0 1.4rem; text-wrap: balance; }
+    .jnext-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; }
+    .jnext-card { display: flex; flex-direction: column; gap: 0.7rem; padding: 1.5rem 1.4rem; background: rgba(255,255,255,0.03); border: 1px solid var(--hairline); text-decoration: none; transition: border-color 0.3s; }
+    .jnext-card:hover { border-color: var(--gold); }
+    .jnext-card .ct { margin: 0; font-family: var(--serif-tc); font-size: 1.1rem; color: var(--paper); }
+    .jnext-card p { margin: 0; font-size: 0.95rem; line-height: 1.9; color: var(--paper-dim); }
+    .jnext-card .go { margin-top: auto; padding-top: 0.4rem; font-size: 0.85rem; letter-spacing: 0.08em; color: var(--gold-light); }
+    .jnext-line { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.4rem; margin-top: 1.6rem; }
+    .jnext-line p { margin: 0; flex: 1 1 20rem; font-size: 0.95rem; line-height: 1.9; color: var(--paper-dim); }
+    .jnext-btn { display: inline-block; padding: 0.8rem 1.7rem; border: 1px solid var(--gold); color: var(--gold-light); text-decoration: none; font-size: 0.9rem; letter-spacing: 0.12em; transition: background 0.3s, color 0.3s; }
+    .jnext-btn:hover { background: var(--gold); color: var(--ink); }
+  </style>
 </head>
 <body>
 
@@ -133,7 +149,15 @@
 
       </div>
 
-      <p class="rv" style="margin-top: 2.5rem; font-size: 1rem; line-height: 1.8; color: var(--muted-bright);">讀完想知道自己現在的狀態？可以先做一份<a href="/scan/?src=web_journal" style="color: var(--gold-light);">免費 AI 視覺定位快診</a>，不用上傳照片，幾分鐘看見現在的你和想被看見的樣子差在哪裡。</p>
+      <section class="jnext rv" aria-labelledby="jnext-h">
+        <p class="jnext-label">下一步 · Next</p>
+        <h2 id="jnext-h">想讓主管們的照片看起來像同一間公司？</h2>
+        <div class="jnext-grid">
+          <a class="jnext-card" href="../enterprise.html"><p class="ct">主管和團隊一起規劃</p><p>我們會先定好光線、構圖、服裝和妝髮方向，主管照、員工照和團體合照放在官網或簡報上風格一致，之後補拍新主管也對得上。可以到公司拍攝，費用依範圍提案。</p><span class="go">了解企業合作 →</span></a>
+          <a class="jnext-card" href="../c-photos.html"><p class="ct">先從一位主管開始</p><p>C.photos 品牌／職業形象照 <span style="white-space:nowrap">NT$20,000 起</span>，含妝髮和攝影棚費用，在台中勤美店一次完成。開拍前會先確認照片要用在官網、簡報還是媒體。</p><span class="go">了解 C.photos 形象照 →</span></a>
+        </div>
+        <div class="jnext-line"><p>不確定從哪裡開始，可以先用 LINE 傳現在官網上的主管照片，說說要用在哪裡，我們依用途回覆建議。</p><a class="jnext-btn" href="https://lin.ee/wINWAGj" target="_blank" rel="noopener">LINE 聊聊</a></div>
+      </section>
 
       <div class="author-card rv">
         <picture>
@@ -150,8 +174,8 @@
       <div class="related rv">
         <p class="related-t">相關閱讀 · Related</p>
         <a href="positioning-decides-portrait.html">一張形象照，先決定角色，再決定畫面</a>
-        <a href="executive-presence-explained.html">Executive Presence：高階主管氣場的三種訊號</a>
-        <a href="portrait-vs-personal-brand.html">形象照和個人品牌形象照差在哪？</a>
+        <a href="executive-presence-explained.html">Executive Presence：高階主管氣場的三種訊&#8288;號</a>
+        <a href="cxo-ceo-portrait-case.html">執行長的形象照，不一定要穿西裝</a>
       </div>
 
       <p class="rv" style="margin-top: 2.5rem;"><a href="/journal/" style="color: var(--muted-bright); font-size: 0.85rem; letter-spacing: 0.1em;">← 回到專欄</a></p>
@@ -184,7 +208,7 @@
     "author": {"@type": "Person", "@id": "https://chunen.tw/author/zoey-wu.html#zoey", "name": "吳惇恩", "alternateName": "Zoey Wu", "jobTitle": "Founder & Brand Director", "image": "https://chunen.tw/assets/images/zoey-author-640.jpg", "url": "https://chunen.tw/author/zoey-wu.html"},
     "publisher": {"@type": "Organization", "@id": "https://chunen.tw/#business", "name": "CHUN.EN 形象美學", "logo": {"@type": "ImageObject", "url": "https://chunen.tw/icon-512.png"}},
     "datePublished": "2026-07-15",
-    "dateModified": "2026-08-19",
+    "dateModified": "2026-12-11",
     "inLanguage": "zh-Hant-TW",
     "isPartOf": {"@id": "https://chunen.tw/#website"},
     "mainEntityOfPage": "https://chunen.tw/journal/executive-portrait-trust.html"
