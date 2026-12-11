@@ -13,15 +13,14 @@
   <meta property="og:url" content="https://chunen.tw/makeup-course.html" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="zh_TW" />
-  <meta name="theme-color" content="#14100B" />
+  <meta name="theme-color" content="#F4EFE8" />
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
   <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Serif+TC:wght@300;400&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="v5.css?v=202608021800" />
-  <link rel="stylesheet" href="sub.css?v=202611281800" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+TC:wght@300;400;500&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="standalone-a.css?v=202612111900" />
 </head>
 <body>
 
@@ -62,100 +61,139 @@
     <a href="faq.html"><span class="mnav-en">FAQ</span>常見問題</a>
   </div>
 
-  <!-- HERO -->
-  <header class="page-hero">
-    <div class="hero-media">
-      <picture>
-        <source type="image/webp" srcset="assets/gallery/heroes/b-room-960.webp 960w, assets/gallery/heroes/b-room-1600.webp 1600w" sizes="100vw" />
-        <img src="assets/gallery/heroes/b-room-960.jpg" alt="B.room 彩妝教學與妝髮工作場景" />
-      </picture>
-    </div>
-    <div class="hero-inner wrap">
-      <p class="hero-eyebrow rv"><span class="eb-brand">B.room</span><span class="sep">·</span>Makeup Lessons</p>
-      <h1 class="rv rv-d1">台中彩妝課程：<br><em>一對一彩妝教學<br>與小班彩妝美學課</em></h1>
-      <p class="hero-line rv rv-d2">想在台中學化妝，完全沒有基礎可以從一對一彩妝教學（初級）開始；已經會化妝、想加強底妝或眼妝，可以選進階課程或小班制彩妝美學課。B.room 是 CHUN.EN 形象美學在台中勤美的妝髮造型與彩妝教學服務。</p>
-      <div class="hero-ctas rv rv-d3">
-        <a class="cta cta--gold" href="#choose">找到適合的課程</a>
-        <a class="cta-line" href="#prices">查看課程費用 →</a>
+
+  <header class="hero hero-long">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="en">B.room</span><span aria-hidden="true"> · </span>Makeup Lessons</p>
+        <h1>台中彩妝課程：<br><em>一對一彩妝教學<br>與小班彩妝美學課</em></h1>
+        <p class="hero-line" style="margin-top:1.6rem">想在台中學化妝，完全沒有基礎可以從一對一彩妝教學（初級）開始；已經會化妝、想加強底妝或眼妝，可以選進階課程或小班制彩妝美學課。B.room 是 CHUN.EN 形象美學在台中勤美的妝髮造型與彩妝教學服務。</p>
+        <div class="hero-actions"><a class="btn" href="#choose">找到適合的課程</a>
+        <a class="text-link" href="#prices">查看課程費用 →</a></div>
+      </div>
+      <div class="hero-photo">
+        <picture>
+          <source type="image/webp" srcset="assets/gallery/journal/one-on-one-makeup-lesson-cost-hero-v1-760.webp 760w, assets/gallery/journal/one-on-one-makeup-lesson-cost-hero-v1-1240.webp 1240w" sizes="(max-width: 860px) 100vw, 55vw" />
+          <img src="assets/gallery/journal/one-on-one-makeup-lesson-cost-hero-v1-1400.jpg" alt="女士舉手遮住一側眼睛的妝面近拍，可看見自然底妝、眉眼與唇色" width="1400" height="2099" fetchpriority="high" />
+        </picture>
       </div>
     </div>
   </header>
 
-  <section class="chapter">
+  <section class="intro">
     <div class="wrap">
-      <h2 class="chapter-tag rv">Courses<span class="cn">B.room 有哪些彩妝課程？</span></h2>
-      <p class="lead rv rv-d1" style="margin-top: 1.8rem;">一對一彩妝教學分初級與進階，初級 NT$10,000、進階 NT$13,000，各安排兩堂，每堂 3 小時。教學內容可依程度與需求調整。只想學畫眉，也可以單獨預約一對一畫眉教學，時間與費用在預約時依內容確認。</p>
-      <p class="lead rv rv-d1" style="margin-top: 1.1rem;">彩妝美學課為一堂 3 小時，每梯最多 8 人，可單人或兩人同行報名。想同時學習男士自然妝容與髮型整理，也可以了解<a href="men.html#course" style="color: var(--gold-light);">型男妝髮課程</a>。</p>
-      <p class="lead rv rv-d1" style="margin-top: 1.1rem;">一對一彩妝教學與彩妝美學課都由 CHUN.EN 創辦人 <a href="author/zoey-wu.html" style="color: var(--gold-light);">Zoey</a> 授課。Zoey 投入造型領域逾 14 年。</p>
+      <div class="intro-in">
+        <span class="label">Courses</span>
+        <h2 style="font-size:clamp(1.5rem,2.4vw,2rem);margin-bottom:1.6rem">B.room 有哪些彩妝課程？</h2>
+        <p>一對一彩妝教學分初級與進階，初級 NT$10,000、進階 NT$13,000，各安排兩堂，每堂 3 小時。教學內容可依程度與需求調整。只想學畫眉，也可以單獨預約一對一畫眉教學，時間與費用在預約時依內容確認。</p>
+        <p>彩妝美學課為一堂 3 小時，每梯最多 8 人，可單人或兩人同行報名。想同時學習男士自然妝容與髮型整理，也可以了解<a href="men.html#course">型男妝髮課程</a>。</p>
+        <p>一對一彩妝教學與彩妝美學課都由 CHUN.EN 創辦人 <a href="author/zoey-wu.html">Zoey</a> 授課。Zoey 投入造型領域逾 14 年。</p>
+      </div>
     </div>
   </section>
 
-  <section class="chapter" id="choose">
+  <section class="sec" id="choose">
     <div class="wrap">
-      <h2 class="chapter-tag rv">Where to Start<span class="cn">彩妝課程怎麼選？</span></h2>
-      <p class="lead rv rv-d1" style="margin-top: 1.8rem;">跟著影片畫了好幾次，眉毛還是一邊高一邊低。彩妝品買了不少，每天用的還是那幾樣。可以先從你現在的程度，以及最想學會的部分，找到適合的課程。</p>
-      <div class="tbl-scroll rv rv-d1" style="margin-top: 1.6rem;">
-        <table class="lt-table spec-table" style="max-width: none;">
-          <thead><tr><th>你現在的需求</th><th>可以了解的課程</th><th>堂數與時數</th><th>費用</th></tr></thead>
+      <span class="label">Where to Start</span>
+      <h2>彩妝課程怎麼選？</h2>
+      <p class="lead">跟著影片畫了好幾次，眉毛還是一邊高一邊低。彩妝品買了不少，每天用的還是那幾樣。可以先從你現在的程度，以及最想學會的部分，找到適合的課程。</p>
+      <div class="cmp-wrap">
+        <table class="cmp cmp4">
+          <thead><tr><th scope="col">你現在的需求</th><th scope="col">可以了解的課程</th><th scope="col">堂數與時數</th><th scope="col">費用</th></tr></thead>
           <tbody>
-            <tr><td>完全不會化妝，想從基本步驟開始</td><td data-label="可以了解的課程">一對一彩妝教學（初級）</td><td data-label="堂數與時數">兩堂，每堂 3 小時</td><td data-label="費用">NT$10,000</td></tr>
-            <tr><td>已有基礎，想加強底妝質感與眼妝層次</td><td data-label="可以了解的課程">一對一彩妝教學（進階）</td><td data-label="堂數與時數">兩堂，每堂 3 小時</td><td data-label="費用">NT$13,000</td></tr>
-            <tr><td>只想學畫眉，或想討論特定彩妝步驟</td><td data-label="可以了解的課程">一對一單項教學（例如畫眉）</td><td data-label="堂數與時數">依教學內容確認</td><td data-label="費用">先在 LINE 詢問</td></tr>
-            <tr><td>已有化妝習慣，想用小班方式練日常的底妝、修容與眼妝配色</td><td data-label="可以了解的課程">彩妝美學課（小班制）</td><td data-label="堂數與時數">一堂 3 小時，每梯最多 8 人</td><td data-label="費用">單人 NT$4,500；兩人同行合計 NT$8,000</td></tr>
-            <tr><td>想同時學習男士自然妝容與髮型整理</td><td data-label="可以了解的課程">型男妝髮課程</td><td data-label="堂數與時數">一堂 4 小時，每梯最多 4 人</td><td data-label="費用">NT$4,500</td></tr>
+            <tr><th scope="row">完全不會化妝，想從基本步驟開始</th><td data-label="可以了解的課程">一對一彩妝教學（初級）</td><td data-label="堂數與時數">兩堂，每堂 3 小時</td><td data-label="費用">NT$10,000</td></tr>
+            <tr><th scope="row">已有基礎，想加強底妝質感與眼妝層次</th><td data-label="可以了解的課程">一對一彩妝教學（進階）</td><td data-label="堂數與時數">兩堂，每堂 3 小時</td><td data-label="費用">NT$13,000</td></tr>
+            <tr><th scope="row">只想學畫眉，或想討論特定彩妝步驟</th><td data-label="可以了解的課程">一對一單項教學（例如畫眉）</td><td data-label="堂數與時數">依教學內容確認</td><td data-label="費用">先在 LINE 詢問</td></tr>
+            <tr><th scope="row">已有化妝習慣，想用小班方式練日常的底妝、修容與<span class="nb">眼妝配色</span></th><td data-label="可以了解的課程">彩妝美學課（小班制）</td><td data-label="堂數與時數">一堂 3 小時，每梯<span class="nb">最多 8 人</span></td><td data-label="費用">單人 NT$4,500；兩人同行合計 NT$8,000</td></tr>
+            <tr><th scope="row">想同時學習男士自然妝容與<span class="nb">髮型整理</span></th><td data-label="可以了解的課程">型男妝髮課程</td><td data-label="堂數與時數">一堂 4 小時，每梯<span class="nb">最多 4 人</span></td><td data-label="費用">NT$4,500</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="invest-note rv rv-d2">不確定自己的需求也沒關係，透過 <a href="https://booking.321avoir.com/go/makeup-course/" target="_blank" rel="noopener" style="color: var(--gold-light);">LINE 官方帳號</a>說說平常的化妝習慣和想改善的地方，我們會依你的需求給建議。</p>
+      <p class="note">不確定自己的需求也沒關係，透過 <a href="https://booking.321avoir.com/go/makeup-course/" target="_blank" rel="noopener">LINE 官方帳號</a>說說平常的化妝習慣和想改善的地方，我們會依你的需求給建議。</p>
     </div>
   </section>
 
-  <section class="chapter">
-    <div class="wrap">
-      <h2 class="chapter-tag rv">Beginner<span class="cn">完全不會化妝，可以上一對一彩妝教學嗎？</span></h2>
-      <p class="lead rv rv-d1" style="margin-top: 1.8rem;">可以。B.room 一對一彩妝教學的初級課程適合零基礎學員，從自然底妝、修眉畫眉、基礎眼妝與刷具使用開始，並依膚色與冷暖方向提供選色建議。</p>
-      <p class="lead rv rv-d1" style="margin-top: 1.1rem;">已有基本化妝能力，想提升底妝質感或眼妝層次，可以了解一對一進階課程。</p>
+  <section class="sec alt">
+    <div class="wrap pair">
+      <div>
+        <span class="label">Beginner</span>
+        <h2>完全不會化妝，可以上一對一彩妝教學嗎？</h2>
+        <div class="prose">
+        <p>可以。B.room 一對一彩妝教學的初級課程適合零基礎學員，從自然底妝、修眉畫眉、基礎眼妝與刷具使用開始，並依膚色與冷暖方向提供選色建議。</p>
+        <p>已有基本化妝能力，想提升底妝質感或眼妝層次，可以了解一對一進階課程。</p>
+        </div>
+      </div>
+      <div>
+        <span class="label">Brows Only</span>
+        <h2>只想學畫眉，可以單獨預約嗎？</h2>
+        <div class="prose">
+        <p>可以。不想做霧眉、想自己學會畫眉，可以單獨預約一對一畫眉教學，在台中勤美門市上課。先在 LINE 官方帳號說說平常畫眉遇到的問題，我們會依你想學的內容，告訴你上課時間與費用。</p>
+        <p>想加強其他彩妝步驟，也可以先說明需求，討論適合的教學內容。只想請人修眉或設計眉型，B.room 另有修眉、眉型設計與半永久霧眉服務，價目在<a href="b-room.html#invest">妝髮服務頁</a>。</p>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="chapter">
-    <div class="wrap">
-      <h2 class="chapter-tag rv">Brows Only<span class="cn">只想學畫眉，可以單獨預約嗎？</span></h2>
-      <p class="lead rv rv-d1" style="margin-top: 1.8rem;">可以。不想做霧眉、想自己學會畫眉，可以單獨預約一對一畫眉教學，在台中勤美門市上課。先在 LINE 官方帳號說說平常畫眉遇到的問題，我們會依你想學的內容，告訴你上課時間與費用。</p>
-      <p class="lead rv rv-d1" style="margin-top: 1.1rem;">想加強其他彩妝步驟，也可以先說明需求，討論適合的教學內容。只想請人修眉或設計眉型，B.room 另有修眉、眉型設計與半永久霧眉服務，價目在<a href="b-room.html#invest" style="color: var(--gold-light);">妝髮服務頁</a>。</p>
+  <section class="sec">
+    <div class="wrap split">
+      <div class="ph-tall">
+        <picture>
+          <source type="image/webp" srcset="assets/gallery/journal/how-to-choose-image-consultant-hero-full-760.webp 760w, assets/gallery/journal/how-to-choose-image-consultant-hero-full-1240.webp 1240w" sizes="(max-width: 860px) 100vw, 45vw" />
+          <img src="assets/gallery/journal/how-to-choose-image-consultant-hero-full-1400.jpg" alt="形象顧問在拍攝現場為客戶調整妝容細節" width="1400" height="2489" loading="lazy" style="object-position:50% 40%" />
+        </picture>
+      </div>
+      <div>
+        <span class="label">Private Lesson</span>
+        <h2>一對一初級、進階課程怎麼上？</h2>
+        <div class="prose" style="margin-top:1.4rem">
+        <p>一對一彩妝教學的初級與進階方案，各安排兩堂，每堂 3 小時，共 6 小時。教學內容會依你的程度與想加強的項目安排。</p>
+        <p>上課時，老師先示範半邊臉，另一半由你自己練習。遇到比較不擅長的地方，可以多練幾次，老師會協助調整。</p>
+        <p>第一堂依程度進行示範與練習。回家後可以把練習的妝容拍下來傳給老師；第二堂會參考照片，複習需要加強的地方，再依學習狀況繼續教。想讓技巧越來越熟悉，仍需要課後持續練習。</p>
+        <p>兩堂課的間隔依時間安排，建議在兩週內完成。第二堂的時間於第一堂課結束後預約。</p>
+        <p>你可以帶平常使用的彩妝品來，請老師協助整理分類，並討論哪些適合自己的妝容需求。</p>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="chapter">
+  <section class="sec alt">
     <div class="wrap">
-      <h2 class="chapter-tag rv">Private Lesson<span class="cn">一對一初級、進階課程怎麼上？</span></h2>
-      <p class="lead rv rv-d1" style="margin-top: 1.8rem;">一對一彩妝教學的初級與進階方案，各安排兩堂，每堂 3 小時，共 6 小時。教學內容會依你的程度與想加強的項目安排。</p>
-      <p class="lead rv rv-d1" style="margin-top: 1.1rem;">上課時，老師先示範半邊臉，另一半由你自己練習。遇到比較不擅長的地方，可以多練幾次，老師會協助調整。</p>
-      <p class="lead rv rv-d1" style="margin-top: 1.1rem;">第一堂依程度進行示範與練習。回家後可以把練習的妝容拍下來傳給老師；第二堂會參考照片，複習需要加強的地方，再依學習狀況繼續教。想讓技巧越來越熟悉，仍需要課後持續練習。</p>
-      <p class="lead rv rv-d1" style="margin-top: 1.1rem;">兩堂課的間隔依時間安排，建議在兩週內完成。第二堂的時間於第一堂課結束後預約。</p>
-      <p class="lead rv rv-d1" style="margin-top: 1.1rem;">你可以帶平常使用的彩妝品來，請老師協助整理分類，並討論哪些適合自己的妝容需求。</p>
-    </div>
-  </section>
-
-  <section class="chapter">
-    <div class="wrap">
-      <h2 class="chapter-tag rv">Makeup Aesthetics<span class="cn">彩妝美學課（小班制）上什麼？</span></h2>
-      <p class="lead rv rv-d1" style="margin-top: 1.8rem;">彩妝美學課適合已有化妝習慣、想提升日常妝容技巧的人。一堂 3 小時，每梯最多 8 人，可以一個人報名，也可以和朋友兩人同行。</p>
-      <p class="lead rv rv-d1" style="margin-top: 1.1rem;">同樣的彩妝品，可以練習怎麼畫出更適合自己的妝容。</p>
-      <ul class="rv rv-d1" style="margin-top: 1.1rem; padding-left: 1.2em; color: var(--paper-dim); line-height: 2;">
+      <div class="split rev">
+        <div>
+          <span class="label">Makeup Aesthetics</span>
+          <h2>彩妝美學課（小班制）上什麼？</h2>
+          <div class="prose" style="margin-top:1.4rem">
+        <p>彩妝美學課適合已有化妝習慣、想提升日常妝容技巧的人。一堂 3 小時，每梯最多 8 人，可以一個人報名，也可以和朋友兩人同行。</p>
+        <p>同樣的彩妝品，可以練習怎麼畫出更適合自己的妝容。</p>
+          </div>
+        </div>
+        <div class="ph-wide">
+          <picture>
+            <source type="image/webp" srcset="assets/gallery/bts/makeup-hero-760.webp 760w, assets/gallery/bts/makeup-hero-1240.webp 1240w" sizes="(max-width: 860px) 100vw, 50vw" />
+            <img src="assets/gallery/bts/makeup-hero-1400.jpg" alt="B.room 妝髮工作現場，刷具與專注" width="1400" height="788" loading="lazy" />
+          </picture>
+        </div>
+      </div>
+      <ul class="bul">
         <li>底妝與遮瑕：練習均勻膚色、保留通透感，讓遮瑕與底妝自然銜接。</li>
         <li>修容與腮紅：認識適合自己的位置與顏色，調整臉部輪廓與氣色。</li>
         <li>自然眼妝與配色：練習日常眼妝，讓眼、頰、唇的顏色更協調。</li>
       </ul>
-      <p class="lead rv rv-d1" style="margin-top: 1.1rem;">上課請素顏到場，並自備平常使用的彩妝品和工具。如有敏感肌、過敏或正在接受皮膚治療，請於報名時告知。</p>
-      <p class="lead rv rv-d1" style="margin-top: 1.1rem;">剛開始學化妝，可以先了解一對一初級課程，從基本步驟練起。</p>
+      <div class="prose" style="margin-top:1.8rem;max-width:44em">
+        <p>上課請素顏到場，並自備平常使用的彩妝品和工具。如有敏感肌、過敏或正在接受皮膚治療，請於報名時告知。</p>
+        <p>剛開始學化妝，可以先了解一對一初級課程，從基本步驟練起。</p>
+      </div>
     </div>
   </section>
 
-  <section class="chapter" id="prices">
-    <div class="wrap">
-      <h2 class="chapter-tag rv">Investment<span class="cn">彩妝課程多少錢？</span></h2>
-      <ul class="price-list rv rv-d1" style="margin-top: 2.4rem;">
+  <section class="sec invest-sec invest" id="prices">
+    <div class="wrap price-grid">
+      <div>
+        <span class="label">Investment</span>
+        <h2>彩妝課程多少錢？</h2>
+      </div>
+      <div>
+        <ul class="price-list">
         <!-- COURSE_PRICES:START（此區塊由 GitHub Actions 自動同步 Google Sheets 價目表，勿手動編輯） -->
         <li><span class="pl-item"><span class="pl-name">一對一彩妝教學（初級）</span><span class="pl-note">零基礎適用。自然底妝、修眉畫眉與基礎眼妝、刷具使用與選色建議，6 小時分 2 堂，建議兩週內上完。可帶平常使用的彩妝品上課。</span></span><span class="price">NT$10,000</span></li>
         <li><span class="pl-item"><span class="pl-name">一對一彩妝教學（進階）</span><span class="pl-note">適合已有基礎者。底妝質感、眼妝層次與睫毛細節，6 小時分 2 堂，建議兩週內上完。可帶平常使用的彩妝品上課。</span></span><span class="price">NT$13,000</span></li>
@@ -165,58 +203,62 @@
         <!-- COURSE_PRICES:END -->
         <li><span class="pl-item"><span class="pl-name">一對一單項教學（例如畫眉）</span><span class="pl-note">時間依教學內容確認。</span></span><span class="price">預約時確認</span></li>
       </ul>
+      </div>
     </div>
   </section>
 
-  <section class="chapter">
-    <div class="wrap">
-      <h2 class="chapter-tag rv">Schedule<span class="cn">彩妝課程什麼時候開課？</span></h2>
-      <p class="lead rv rv-d1" style="margin-top: 1.8rem;">一對一初級、進階與單項教學採預約制，上課時間於預約時確認。</p>
-      <p class="lead rv rv-d1" style="margin-top: 1.1rem;">彩妝美學課與型男妝髮課程的開課日期，列在上方的課程費用表。彩妝美學課還沒公布下一梯時，可以先加入 LINE 官方帳號留下名字，新梯次公布後會通知。</p>
-    </div>
-  </section>
-
-  <section class="chapter">
-    <div class="wrap">
-      <h2 class="chapter-tag rv">Booking<span class="cn">在哪裡上課？怎麼報名？</span></h2>
-      <p class="lead rv rv-d1" style="margin-top: 1.8rem;">上課地點在 B.room 台中勤美門市，地址是臺中市西區臺灣大道二段 300 號 A 棟 6F-1。</p>
-      <ul class="rv rv-d1" style="margin-top: 1.1rem; padding-left: 1.2em; color: var(--paper-dim); line-height: 2;">
+  <section class="sec">
+    <div class="wrap pair">
+      <div>
+        <span class="label">Schedule</span>
+        <h2>彩妝課程什麼時候開課？</h2>
+        <div class="prose">
+        <p>一對一初級、進階與單項教學採預約制，上課時間於預約時確認。</p>
+        <p>彩妝美學課與型男妝髮課程的開課日期，列在上方的課程費用表。彩妝美學課還沒公布下一梯時，可以先加入 LINE 官方帳號留下名字，新梯次公布後會通知。</p>
+        </div>
+      </div>
+      <div>
+        <span class="label">Booking</span>
+        <h2>在哪裡上課？怎麼報名？</h2>
+        <div class="prose">
+        <p>上課地點在 B.room 台中勤美門市，地址是臺中市西區臺灣大道二段 300 號 A 棟 6F-1。</p>
+        </div>
+        <ul class="rows">
         <li>一對一彩妝教學（初級、進階）：採預約制，線上先預約第一堂，第二堂的時間於第一堂課結束後預約。</li>
         <li>一對一單項教學：透過 LINE 官方帳號說明想學的內容，再確認上課時間與費用。</li>
         <li>彩妝美學課、型男妝髮課程：加入 LINE 官方帳號，傳「彩妝課程」或「型男妝髮課程」，選擇開放報名的梯次。這兩項課程採全額付款，確認入帳後完成報名。</li>
       </ul>
-      <div class="hero-ctas rv rv-d2" style="margin-top: 2rem;">
-        <a class="cta cta--gold" href="https://booking.321avoir.com/go/makeup-course/" target="_blank" rel="noopener">LINE 報名與詢問</a>
+        <div style="margin-top:2rem"><a class="btn" href="https://booking.321avoir.com/go/makeup-course/" target="_blank" rel="noopener">LINE 報名與詢問</a></div>
       </div>
     </div>
   </section>
 
-  <section class="chapter">
-    <div class="wrap">
-      <h2 class="chapter-tag rv">FAQ<span class="cn">常見問題</span></h2>
-      <div class="faq rv rv-d1" style="margin-top: clamp(2rem, 5vh, 3rem); max-width: 780px;">
-        <details><summary>台中彩妝教學怎麼選？零基礎和已經會化妝的人各適合哪一種？<span class="mark">+</span></summary><div class="a">零基礎可以從一對一彩妝教學（初級）開始。已經會化妝，可以選一對一彩妝教學（進階）或小班制彩妝美學課。只想學畫眉，也可以預約一對一單項教學。</div></details>
-        <details><summary>選色建議等於個人色彩診斷嗎？<span class="mark">+</span></summary><div class="a">不等於。一對一彩妝教學會依膚色與冷暖方向提供彩妝用色建議，不包含正式的季型診斷或色卡。</div></details>
-        <details><summary>可以帶自己的彩妝品上課嗎？<span class="mark">+</span></summary><div class="a">可以。一對一彩妝教學可以帶平常使用的彩妝品，請老師協助整理分類。彩妝美學課不提供練習用彩妝品與工具，請自備平常使用的彩妝品和工具。</div></details>
-        <details><summary>彩妝美學課報名後不能來，可以改期嗎？<span class="mark">+</span></summary><div class="a">開課前 3 天 20:00 前透過 LINE 官方帳號通知，可以免費改期一次。可改期的梯次會依實際開課與名額確認。如果要取消報名，請在 LINE 官方帳號告訴我們，我們會依報名條款協助處理。</div></details>
-        <details><summary>兩人同行怎麼報名？<span class="mark">+</span></summary><div class="a">兩人同行由一位報名人一次付清，合計 NT$8,000，每人 NT$4,000，占同一梯次 2 個名額。如果其中一位要改期或取消，請由報名人在 LINE 官方帳號聯絡我們，確認可以怎麼調整。</div></details>
-        <details><summary>男生可以上彩妝課嗎？<span class="mark">+</span></summary><div class="a"><p style="margin:0 0 .9em;">可以。如果想學畫眉、自然底妝，或加強某個彩妝步驟，可以詢問一對一彩妝教學，依需求討論教學內容。</p><p style="margin:0;">如果希望同時學習男士自然妝容、髮型快速整理及髮品選擇與使用，可以了解<a href="men.html#course" style="color: var(--gold-light);">型男妝髮課程</a>。</p></div></details>
-      </div>
-      <div class="related rv" style="max-width: 780px;">
-        <p class="related-t">延伸閱讀 · Related</p>
+  <section class="sec alt" aria-labelledby="faq-h">
+    <div class="wrap faq-grid">
+      <div>
+        <span class="label">FAQ</span>
+        <h2 id="faq-h">常見問題</h2>
+        <div class="related">
+        <p class="label">延伸閱讀 · Related</p>
         <a href="journal/one-on-one-makeup-lesson-cost.html">一對一彩妝教學費用多少？兩堂課怎麼上</a>
         <a href="b-room.html">B.room 妝髮造型與服務價目</a>
       </div>
+      </div>
+      <div class="faq">
+        <details><summary><span class="q">台中彩妝教學怎麼選？零基礎和已經會化妝的人各適合哪一種？</span></summary><div class="a">零基礎可以從一對一彩妝教學（初級）開始。已經會化妝，可以選一對一彩妝教學（進階）或小班制彩妝美學課。只想學畫眉，也可以預約一對一單項教學。</div></details>
+        <details><summary><span class="q">選色建議等於個人色彩診斷嗎？</span></summary><div class="a">不等於。一對一彩妝教學會依膚色與冷暖方向提供彩妝用色建議，不包含正式的季型診斷或色卡。</div></details>
+        <details><summary><span class="q">可以帶自己的彩妝品上課嗎？</span></summary><div class="a">可以。一對一彩妝教學可以帶平常使用的彩妝品，請老師協助整理分類。彩妝美學課不提供練習用彩妝品與工具，請自備平常使用的彩妝品和工具。</div></details>
+        <details><summary><span class="q">彩妝美學課報名後不能來，可以改期嗎？</span></summary><div class="a">開課前 3 天 20:00 前透過 LINE 官方帳號通知，可以免費改期一次。可改期的梯次會依實際開課與名額確認。如果要取消報名，請在 LINE 官方帳號告訴我們，我們會依報名條款協助處理。</div></details>
+        <details><summary><span class="q">兩人同行怎麼報名？</span></summary><div class="a">兩人同行由一位報名人一次付清，合計 NT$8,000，每人 NT$4,000，占同一梯次 2 個名額。如果其中一位要改期或取消，請由報名人在 LINE 官方帳號聯絡我們，確認可以怎麼調整。</div></details>
+        <details><summary><span class="q">男生可以上彩妝課嗎？</span></summary><div class="a"><p style="margin:0 0 .9em;">可以。如果想學畫眉、自然底妝，或加強某個彩妝步驟，可以詢問一對一彩妝教學，依需求討論教學內容。</p><p style="margin:0;">如果希望同時學習男士自然妝容、髮型快速整理及髮品選擇與使用，可以了解<a href="men.html#course">型男妝髮課程</a>。</p></div></details>
+      </div>
     </div>
   </section>
 
-  <!-- FINAL -->
-  <section class="final" style="padding-top: clamp(2rem, 6vh, 4rem);">
-    <div class="wrap">
-      <p class="en-sub rv">Makeup Lessons</p>
-      <div class="hero-ctas rv rv-d1">
-        <a class="cta cta--gold" href="https://booking.321avoir.com/go/makeup-course/" target="_blank" rel="noopener">LINE 報名與詢問</a>
-      </div>
+  <section class="sec final">
+    <div class="wrap final-text">
+      <p class="hero-en" style="font-size:1.6rem;margin:0 0 1.6rem">Makeup Lessons</p>
+      <a class="btn" href="https://booking.321avoir.com/go/makeup-course/" target="_blank" rel="noopener">LINE 報名與詢問</a>
     </div>
   </section>
 

@@ -15,15 +15,14 @@
   <meta property="og:url" content="https://chunen.tw/wardrobe-audit.html" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="zh_TW" />
-  <meta name="theme-color" content="#14100B" />
+  <meta name="theme-color" content="#F4EFE8" />
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
   <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Serif+TC:wght@300;400&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="v5.css?v=202608021800" />
-  <link rel="stylesheet" href="sub.css?v=202611281800" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+TC:wght@300;400;500&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="standalone-a.css?v=202612111900" />
 </head>
 <body>
 
@@ -64,98 +63,141 @@
     <a href="faq.html"><span class="mnav-en">FAQ</span>常見問題</a>
   </div>
 
+
   <!-- HERO -->
-  <header class="hero-split">
-    <div class="hs-copy">
-      <p class="hero-eyebrow rv"><span class="eb-brand">À Voir</span> 洞見<span class="sep">·</span>形象顧問</p>
-      <h1 class="rv rv-d1">全台到府<em>衣櫥健檢</em></h1>
-      <p class="men-hero-q rv rv-d2">衣服很多，出門還是只穿那幾套？</p>
-      <p class="hero-line rv rv-d2">顧問到你家，用你已經有的衣服，配出能直接穿出門的整套。</p>
-      <p class="hero-line rv rv-d2">衣櫥健檢是 CHUN.EN 旗下 <a href="a-voir.html" style="color: var(--gold-light);">À Voir</a> 的到府形象顧問服務。顧問到你家約 4 小時，看你平常在哪些場合穿衣服，也考慮合身度和穿著習慣，把現有的衣服分類，教你怎麼收納，再用這些衣服配出生活中真的穿得上的整套。</p>
-      <p class="hero-line rv rv-d2">配好的整套搭配會存進你的雲端衣櫥，也就是 CHUN.EN 官方 LINE 客戶中心裡的「我的衣櫥」。費用 NT$18,800 起，全台都可以到府，實際費用依地點確認。<span style="white-space: nowrap;">男女都適合。</span></p>
-      <div class="hero-ctas rv rv-d3">
-        <a class="cta cta--gold" href="https://lin.ee/7DXWsNcz" target="_blank" rel="noopener">加官方 LINE 預約衣櫥健檢</a>
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="en">À Voir</span> 洞見<span aria-hidden="true"> · </span>形象顧問</p>
+        <h1>全台到府<em>衣櫥健檢</em></h1>
+        <p class="hero-q">衣服很多，出門還是只穿那幾套？</p>
+        <p class="hero-line">顧問到你家，用你已經有的衣服，配出能直接穿出門的整套。</p>
+        <a class="btn" href="https://lin.ee/7DXWsNcz" target="_blank" rel="noopener">加官方 LINE 預約衣櫥健檢</a>
       </div>
-    </div>
-    <div class="hs-media">
-      <picture>
-        <source type="image/webp" srcset="assets/gallery/journal/wardrobe-audit-5-steps-hero-v1-760.webp 760w, assets/gallery/journal/wardrobe-audit-5-steps-hero-v1-1240.webp 1240w" sizes="(max-width: 860px) 100vw, 50vw" />
-        <img src="assets/gallery/journal/wardrobe-audit-5-steps-hero-v1-1400.jpg" alt="明亮的更衣空間，衣架上掛著幾件西裝外套，旁邊有拱形落地鏡、白色單人椅與橘色牆面" width="1400" height="939" fetchpriority="high" style="object-position: 50% 50%;" />
-      </picture>
+      <div class="hero-photo">
+        <picture>
+          <source type="image/webp" srcset="assets/gallery/journal/image-consultant-pricing-hero-full-760.webp 760w, assets/gallery/journal/image-consultant-pricing-hero-full-1240.webp 1240w" sizes="(max-width: 860px) 100vw, 55vw" />
+          <img src="assets/gallery/journal/image-consultant-pricing-hero-full-1400.jpg" alt="定裝現場：形象顧問與客戶逐件確認服裝" width="1400" height="1867" fetchpriority="high" />
+        </picture>
+      </div>
     </div>
   </header>
 
-  <!-- 適合誰 -->
-  <section class="chapter" id="situations">
+  <!-- INTRO -->
+  <section class="intro">
     <div class="wrap">
-      <h2 class="chapter-tag rv">Is It for You<span class="cn">什麼情況適合做衣櫥健檢？</span></h2>
-      <p class="lead rv rv-d1" style="margin-top: 1.8rem; margin-bottom: clamp(2.5rem, 6vh, 4rem);">衣櫃裡有想繼續穿的衣服，只是平常很難搭成一套，就適合先做衣櫥健檢。</p>
-      <div class="svc-list">
-        <article class="svc-item rv"><span class="num">No. 01</span><h3>單件都喜歡，衣櫃打開卻配不起來</h3><p>衣櫥健檢從你已經有的衣服開始，找出可以重新搭配的組合。</p></article>
-        <article class="svc-item rv"><span class="num">No. 02</span><h3>換了工作或角色，衣櫃還停在以前</h3><p>換工作、開始帶團隊或自己創業之後，多了客戶會議或其他工作場合，原本常穿的衣服不一定還合適。顧問會依現在的場合，看哪些可以繼續穿、哪些需要調整。</p></article>
-        <article class="svc-item rv"><span class="num">No. 03</span><h3>身形或生活變了，以前的衣服不再適合</h3><p>有些衣服穿起來不舒服，有些已經不符合現在的生活。先分清楚哪些還能穿、哪些可以修改，再決定要不要補。</p></article>
-        <article class="svc-item rv"><span class="num">No. 04</span><h3>每次買了新衣服，回家都搭不上</h3><p>先知道衣櫃裡有什麼、缺什麼，下次買衣服就有方向。</p></article>
-        <article class="svc-item rv" style="grid-column: 1 / -1;"><span class="num">No. 05</span><h3>衣櫃塞滿，每天找衣服很花時間</h3><p>顧問會和你一起分類，教你怎麼收納，讓常穿的衣服好拿、好找。</p></article>
+      <div class="intro-in">
+        <p>衣櫥健檢是 CHUN.EN 旗下 <a href="a-voir.html">À Voir</a> 的到府形象顧問服務。顧問到你家約 4 小時，看你平常在哪些場合穿衣服，也考慮合身度和穿著習慣，把現有的衣服分類，教你怎麼收納，再用這些衣服配出生活中真的穿得上的整套。</p>
+        <p>配好的整套搭配會存進你的雲端衣櫥，也就是 CHUN.EN 官方 LINE 客戶中心裡的「我的衣櫥」。費用 <span class="nw">NT$18,800 起</span>，全台都可以到府，實際費用依地點確認。<span class="nw">男女都適合。</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 適合誰 -->
+  <section class="sec" id="situations">
+    <div class="wrap">
+      <span class="label">Is It for You</span>
+      <h2>什麼情況適合做衣櫥健檢？</h2>
+      <p class="lead">衣櫃裡有想繼續穿的衣服，只是平常很難搭成一套，就適合先做衣櫥健檢。</p>
+      <div class="sit-grid">
+        <div class="sit-photos">
+          <figure>
+            <picture>
+              <source type="image/webp" srcset="assets/gallery/journal/date-outfit-hero-v1-760.webp 760w, assets/gallery/journal/date-outfit-hero-v1-1240.webp 1240w" sizes="(max-width: 860px) 46vw, 22vw" />
+              <img src="assets/gallery/journal/date-outfit-hero-v1-1400.jpg" alt="穿駝色短版風衣、高領針織衫與同色長裙的長髮女士，倚著白牆在窗光下微笑" width="1400" height="2100" loading="lazy" />
+            </picture>
+          </figure>
+          <figure>
+            <picture>
+              <source type="image/webp" srcset="assets/gallery/men/men-case-1-900.webp 900w" sizes="(max-width: 860px) 46vw, 22vw" />
+              <img src="assets/gallery/men/men-case-1-900.jpg" alt="穿淺灰色西裝的男士形象照" width="900" height="1350" loading="lazy" />
+            </picture>
+          </figure>
+        </div>
+        <ol class="sit-list">
+          <li><span class="num">01</span><div><h3>單件都喜歡，衣櫃打開卻配不起來</h3><p>衣櫥健檢從你已經有的衣服開始，找出可以重新搭配的組合。</p></div></li>
+          <li><span class="num">02</span><div><h3>換了工作或角色，衣櫃還停在以前</h3><p>換工作、開始帶團隊或自己創業之後，多了客戶會議或其他工作場合，原本常穿的衣服不一定還合適。顧問會依現在的場合，看哪些可以繼續穿、哪些需要調整。</p></div></li>
+          <li><span class="num">03</span><div><h3>身形或生活變了，以前的衣服不再適合</h3><p>有些衣服穿起來不舒服，有些已經不符合現在的生活。先分清楚哪些還能穿、哪些可以修改，再決定要不要補。</p></div></li>
+          <li><span class="num">04</span><div><h3>每次買了新衣服，回家都<span class="nw">搭不上</span></h3><p>先知道衣櫃裡有什麼、缺什麼，下次買衣服就有方向。</p></div></li>
+          <li><span class="num">05</span><div><h3>衣櫃塞滿，每天找衣服<span class="nw">很花時間</span></h3><p>顧問會和你一起分類，教你怎麼收納，讓常穿的衣服好拿、好找。</p></div></li>
+        </ol>
       </div>
     </div>
   </section>
 
   <!-- 當天流程 -->
-  <section class="chapter" style="padding-top: 0;">
-    <div class="wrap">
-      <h2 class="chapter-tag rv">On the Day<span class="cn">到府當天，顧問會做什麼？</span></h2>
-      <p class="lead rv rv-d1" style="margin-top: 1.8rem;">當天分四個部分：先了解你的需要，再分類、配整套，最後收納並建立雲端衣櫥。</p>
-      <div class="steps" style="margin-top: clamp(2rem, 5vh, 3.5rem);">
-        <div class="step rv"><span class="n">01</span><div><h3>先聊你最近的場合</h3><p>哪些場合讓你不知道怎麼穿，喜歡和不喜歡的穿法，先說給顧問聽。</p></div></div>
-        <div class="step rv"><span class="n">02</span><div><h3>分類現有的衣服</h3><p>依你的身形、穿著習慣與常出現的場合，把衣服分成直接留著穿、調整後再穿，以及還缺哪些。</p></div></div>
-        <div class="step rv"><span class="n">03</span><div><h3>用現有的衣服配出整套</h3><p>連鞋子和外套一起看，配出能直接穿出門的組合。</p></div></div>
-        <div class="step rv"><span class="n">04</span><div><h3>教你收納，建立雲端衣櫥</h3><p>一起把衣服收好；配好的整套拍照存進雲端衣櫥，標好適合的場合。</p></div></div>
+  <section class="sec alt">
+    <div class="wrap day-grid">
+      <div>
+        <span class="label">On the Day</span>
+        <h2>到府當天，顧問會做什麼？</h2>
+        <p class="lead">當天分四個部分：先了解你的需要，再分類、配整套，最後收納並建立雲端衣櫥。</p>
+      </div>
+      <div class="cards">
+        <div class="card"><span class="n">01</span><h3>先聊你最近的場合</h3><p>哪些場合讓你不知道怎麼穿，喜歡和不喜歡的穿法，先說給顧問聽。</p></div>
+        <div class="card"><span class="n">02</span><h3>分類現有的衣服</h3><p>依你的身形、穿著習慣與常出現的場合，把衣服分成直接留著穿、調整後再穿，以及還缺哪些。</p></div>
+        <div class="card"><span class="n">03</span><h3>用現有的衣服配出整套</h3><p>連鞋子和外套一起看，配出能直接穿出門的組合。</p></div>
+        <div class="card"><span class="n">04</span><h3>教你收納，建立雲端衣櫥</h3><p>一起把衣服收好；配好的整套拍照存進雲端衣櫥，標好適合的場合。</p></div>
       </div>
     </div>
   </section>
 
+  <div class="band">
+    <picture>
+      <source type="image/webp" srcset="assets/gallery/journal/wardrobe-audit-5-steps-hero-v1-760.webp 760w, assets/gallery/journal/wardrobe-audit-5-steps-hero-v1-1240.webp 1240w" sizes="100vw" />
+      <img src="assets/gallery/journal/wardrobe-audit-5-steps-hero-v1-1400.jpg" alt="明亮的更衣空間，衣架上掛著幾件西裝外套，旁邊有拱形落地鏡、白色單人椅與橘色牆面" width="1400" height="939" loading="lazy" />
+    </picture>
+  </div>
+
   <!-- 交付 -->
-  <section class="chapter" style="padding-top: 0;">
+  <section class="sec">
     <div class="wrap">
-      <h2 class="chapter-tag rv">What You Get<span class="cn">做完會拿到什麼？</span></h2>
-      <p class="lead rv rv-d1" style="margin-top: 1.8rem;"><strong>下次買衣服前，先知道缺什麼。</strong>顧問會給你一份單品清單，寫清楚哪些直接留著穿、哪些改一下就好、真正缺的是哪幾件。</p>
-      <p class="lead rv rv-d1" style="margin-top: 1.1rem;"><strong>出門前打開手機就能挑。</strong>顧問整理的單品照片與整套搭配都收在雲端衣櫥裡。單品依上衣、褲子、鞋子、帽子與配件分類，整套搭配標好適合的場合。之後買了新衣服，也能自己拍照加進去，和原有單品一起搭配。全部服務結束後，一年內都能使用。</p>
+      <span class="label">What You Get</span>
+      <h2>做完會拿到什麼？</h2>
+      <div class="get-grid">
+        <div class="get"><h3>下次買衣服前，先知道缺什麼。</h3><p>顧問會給你一份單品清單，寫清楚哪些直接留著穿、哪些改一下就好、真正缺的是哪幾件。</p></div>
+        <div class="get"><h3>出門前打開手機就能挑。</h3><p>顧問整理的單品照片與整套搭配都收在雲端衣櫥裡。單品依上衣、褲子、鞋子、帽子與配件分類，整套搭配標好適合的場合。之後買了新衣服，也能自己拍照加進去，和原有單品一起搭配。全部服務結束後，一年內都能使用。</p></div>
+      </div>
     </div>
   </section>
 
   <!-- 費用 -->
-  <section class="invest" id="prices">
-    <div class="wrap">
-      <h2 class="chapter-tag rv">Investment<span class="cn">衣櫥健檢多少錢？要多久？</span></h2>
-      <p class="invest-simple rv rv-d1" style="margin-top: 2rem;">衣櫥健檢約 4 小時，NT$18,800 起，全台都可以到府，<span style="white-space: nowrap;">實際費用依地點確認。</span></p>
-      <div class="tbl-scroll rv rv-d1" style="margin-top: 1.6rem;">
-        <table class="lt-table spec-table" style="max-width: none;">
-          <thead><tr><th>項目</th><th style="text-align: left;">內容</th></tr></thead>
+  <section class="sec invest-sec invest" id="prices">
+    <div class="wrap price-grid">
+      <div>
+        <span class="label">Investment</span>
+        <h2>衣櫥健檢多少錢？要多久？</h2>
+        <p class="price-big">衣櫥健檢約 4 小時，<span class="nw">NT$18,800 起</span>，全台都可以到府，<span class="nw">實際費用依地點確認。</span></p>
+      </div>
+      <div>
+        <table class="spec">
+          <thead><tr><th scope="col">項目</th><th scope="col">內容</th></tr></thead>
           <tbody>
-            <tr><td>時間</td><td style="text-align: left;">約 4 小時</td></tr>
-            <tr><td>地點</td><td style="text-align: left;">全台到府；衣物量少的話，也可以安排到台中勤美店</td></tr>
-            <tr><td>費用</td><td style="text-align: left;">NT$18,800 起，實際費用依地點確認</td></tr>
-            <tr><td>委託方式</td><td style="text-align: left;">可以單獨委託，也可以併入<a href="a-voir.html#services" style="color: var(--gold-light);">形象策略企劃</a></td></tr>
+            <tr><th scope="row">時間</th><td>約 4 小時</td></tr>
+            <tr><th scope="row">地點</th><td>全台到府；衣物量少的話，也可以安排到台中勤美店</td></tr>
+            <tr><th scope="row">費用</th><td><span class="nw">NT$18,800 起</span>，實際費用依地點確認</td></tr>
+            <tr><th scope="row">委託方式</th><td>可以單獨委託，也可以併入<a href="a-voir.html#services">形象策略企劃</a></td></tr>
           </tbody>
         </table>
+        <p class="price-note">不同顧問的計價方式差很多，比較報價時要看哪些項目，整理在〈<a href="journal/image-consultant-pricing.html">形象顧問收費怎麼算</a>〉。</p>
       </div>
-      <p class="invest-note rv rv-d2">不同顧問的計價方式差很多，比較報價時要看哪些項目，整理在〈<a href="journal/image-consultant-pricing.html" style="color: var(--gold-light);">形象顧問收費怎麼算</a>〉。</p>
     </div>
   </section>
 
   <!-- 怎麼選 -->
-  <section class="chapter">
+  <section class="sec">
     <div class="wrap">
-      <h2 class="chapter-tag rv">Compare<span class="cn">衣櫥健檢和其他形象顧問服務，怎麼選？</span></h2>
-      <p class="lead rv rv-d1" style="margin-top: 1.8rem;">看你現在卡在哪裡：衣服夠多卻搭不成套，先看衣櫥健檢；還不確定想呈現什麼樣子，先做角色定位諮詢；想從頭整理配色與版型，看形象策略企劃；已經知道缺什麼，看形象選品服務。</p>
-      <div class="tbl-scroll rv rv-d1" style="margin-top: 1.6rem;">
-        <table class="lt-table spec-table" style="max-width: none;">
-          <thead><tr><th>你現在的狀況</th><th>適合的服務</th><th>費用</th></tr></thead>
+      <span class="label">Compare</span>
+      <h2>衣櫥健檢和其他形象顧問服務，怎麼選？</h2>
+      <p class="lead">看你現在卡在哪裡：衣服夠多卻搭不成套，先看衣櫥健檢；還不確定想呈現什麼樣子，先做角色定位諮詢；想從頭整理配色與版型，看形象策略企劃；已經知道缺什麼，看形象選品服務。</p>
+      <div class="cmp-wrap">
+        <table class="cmp">
+          <thead><tr><th scope="col">你現在的狀況</th><th scope="col">適合的服務</th><th scope="col">費用</th></tr></thead>
           <tbody>
-            <tr><td>衣服夠多，想先把現有的<span style="white-space: nowrap;">衣服用好</span></td><td data-label="適合的服務">衣櫥健檢</td><td data-label="費用">見上方</td></tr>
-            <tr><td>還不確定自己想呈現什麼樣子</td><td data-label="適合的服務"><a href="a-voir.html#services" style="color: var(--gold-light);">角色定位諮詢</a><span style="white-space: nowrap;">（約 45 分鐘，</span><span style="white-space: nowrap;">線上或到店）</span></td><td data-label="費用">NT$6,800</td></tr>
-            <tr><td>想從頭整理適合自己的配色、版型與材質，配成整套</td><td data-label="適合的服務"><a href="a-voir.html#services" style="color: var(--gold-light);">形象策略企劃</a></td><td data-label="費用">依企劃範圍提案</td></tr>
-            <tr><td>已經知道缺什麼，想有人陪著挑</td><td data-label="適合的服務"><a href="a-voir.html#services" style="color: var(--gold-light);">形象選品服務</a>（陪同選購）</td><td data-label="費用">專案報價</td></tr>
+            <tr><th scope="row">衣服夠多，想先把現有的<span class="nw">衣服用好</span></th><td data-label="適合的服務">衣櫥健檢</td><td data-label="費用">見上方</td></tr>
+            <tr><th scope="row">還不確定自己想呈現什麼樣子</th><td data-label="適合的服務"><a href="a-voir.html#services">角色定位諮詢</a><span class="nw">（約 45 分鐘，</span><span class="nw">線上或到店）</span></td><td data-label="費用">NT$6,800</td></tr>
+            <tr><th scope="row">想從頭整理適合自己的配色、版型與材質，配成整套</th><td data-label="適合的服務"><a href="a-voir.html#services">形象策略企劃</a></td><td data-label="費用">依企劃範圍提案</td></tr>
+            <tr><th scope="row">已經知道缺什麼，想有人<span class="nw">陪著挑</span></th><td data-label="適合的服務"><a href="a-voir.html#services">形象選品服務</a>（陪同選購）</td><td data-label="費用">專案報價</td></tr>
           </tbody>
         </table>
       </div>
@@ -163,38 +205,40 @@
   </section>
 
   <!-- 怎麼預約 -->
-  <section class="chapter" style="padding-top: 0;">
+  <section class="sec alt">
     <div class="wrap">
-      <h2 class="chapter-tag rv">Booking<span class="cn">怎麼預約？</span></h2>
-      <div class="steps" style="margin-top: clamp(2rem, 5vh, 3.5rem);">
-        <div class="step rv"><span class="n">01</span><div><h3>加官方 LINE 聊聊你的狀況</h3><p>告訴我們想解決什麼、大概在哪個區域。不確定要選哪一項也沒關係。</p></div></div>
-        <div class="step rv"><span class="n">02</span><div><h3>確認做法、時間與地點</h3><p>聽完你的狀況，我們會幫你確認適合的服務、地點、時間和費用。</p></div></div>
-        <div class="step rv"><span class="n">03</span><div><h3>付完預約款，保留時段</h3><p>完成預約付款後，我們就幫你把那天留下來。</p></div></div>
+      <span class="label">Booking</span>
+      <h2>怎麼預約？</h2>
+      <div class="book">
+        <div><span class="n">01</span><h3>加官方 LINE 聊聊你的狀況</h3><p>告訴我們想解決什麼、大概在哪個區域。不確定要選哪一項也沒關係。</p></div>
+        <div><span class="n">02</span><h3>確認做法、時間與地點</h3><p>聽完你的狀況，我們會幫你確認適合的服務、地點、時間和費用。</p></div>
+        <div><span class="n">03</span><h3>付完預約款，保留時段</h3><p>完成預約付款後，我們就幫你把那天留下來。</p></div>
       </div>
     </div>
   </section>
 
   <!-- FAQ -->
-  <section class="chapter">
-    <div class="wrap">
-      <h2 class="chapter-tag rv">FAQ<span class="cn">常見問題</span></h2>
-      <div class="faq rv rv-d1" style="margin-top: clamp(2rem, 5vh, 3rem); max-width: 780px;">
-        <details><summary>衣櫥健檢跟整理收納有<span style="white-space:nowrap;">什麼不同？</span><span class="mark">+</span></summary><div class="a">CHUN.EN 的衣櫥健檢以穿搭為主。顧問會依你的身形、穿著習慣和常去的場合，把現有衣服看過一遍，配出能直接穿出門的整套；收納是其中一部分，讓整理好的衣服收得好、找得到。想先自己試試，可以看〈<a href="journal/wardrobe-audit-5-steps.html" style="color: var(--gold-light);">衣服很多，卻總覺得沒衣服穿？從衣櫥健檢找出原因</a>〉。</div></details>
-        <details><summary>一定要買新衣服嗎？<span class="mark">+</span></summary><div class="a">不一定。衣櫥健檢先從現有的衣服開始。清單上缺的單品，什麼時候買、要不要找顧問陪同選購，都由你決定。</div></details>
-        <details><summary>哪些衣服要留、要不要淘汰，誰決定？<span class="mark">+</span></summary><div class="a">你決定。顧問會說明每一類衣服適不適合你現在的場合與身形，最後留下哪些<span style="white-space: nowrap;">由你決定。</span></div></details>
-        <details><summary>男生可以做衣櫥健檢嗎？<span class="mark">+</span></summary><div class="a">可以，內容和費用都一樣。男士常見的情況與其他服務，整理在〈<a href="men.html" style="color: var(--gold-light);">男士形象顧問</a>〉頁。</div></details>
-        <details><summary>不在台中，也可以到府嗎？<span class="mark">+</span></summary><div class="a">可以。衣櫥健檢全台都可以到府，實際費用依地點確認。</div></details>
+  <section class="sec" aria-labelledby="faq-h">
+    <div class="wrap faq-grid">
+      <div>
+        <span class="label">FAQ</span>
+        <h2 id="faq-h">常見問題</h2>
+      </div>
+      <div class="faq">
+        <details><summary><span class="q">衣櫥健檢跟整理收納有<span class="nw">什麼不同？</span></span></summary><div class="a">CHUN.EN 的衣櫥健檢以穿搭為主。顧問會依你的身形、穿著習慣和常去的場合，把現有衣服看過一遍，配出能直接穿出門的整套；收納是其中一部分，讓整理好的衣服收得好、找得到。想先自己試試，可以看〈<a href="journal/wardrobe-audit-5-steps.html">衣服很多，卻總覺得沒衣服穿？從衣櫥健檢找出原因</a>〉。</div></details>
+        <details><summary><span class="q">一定要買新衣服嗎？</span></summary><div class="a">不一定。衣櫥健檢先從現有的衣服開始。清單上缺的單品，什麼時候買、要不要找顧問陪同選購，都由你決定。</div></details>
+        <details><summary><span class="q">哪些衣服要留、要不要淘汰，誰決定？</span></summary><div class="a">你決定。顧問會說明每一類衣服適不適合你現在的場合與身形，最後留下哪些<span class="nw">由你決定。</span></div></details>
+        <details><summary><span class="q">男生可以做衣櫥健檢嗎？</span></summary><div class="a">可以，內容和費用都一樣。男士常見的情況與其他服務，整理在〈<a href="men.html">男士形象顧問</a>〉頁。</div></details>
+        <details><summary><span class="q">不在台中，也可以到府嗎？</span></summary><div class="a">可以。衣櫥健檢全台都可以到府，實際費用依地點確認。</div></details>
       </div>
     </div>
   </section>
 
   <!-- FINAL -->
-  <section class="final" style="padding-top: clamp(2rem, 6vh, 4rem);">
-    <div class="wrap">
-      <p class="lead rv" style="text-align: center; max-width: 34ch; margin: 0 auto;">想先把衣櫃裡已經有的衣服穿出來？加 CHUN.EN 官方 LINE，告訴我們你的狀況和所在區域。</p>
-      <div class="hero-ctas rv rv-d1">
-        <a class="cta cta--gold" href="https://lin.ee/7DXWsNcz" target="_blank" rel="noopener">加官方 LINE 預約衣櫥健檢</a>
-      </div>
+  <section class="sec alt final">
+    <div class="wrap final-text">
+      <p>想先把衣櫃裡已經有的衣服穿出來？加 CHUN.EN 官方 LINE，告訴我們你的狀況和所在區域。</p>
+      <a class="btn" href="https://lin.ee/7DXWsNcz" target="_blank" rel="noopener">加官方 LINE 預約衣櫥健檢</a>
     </div>
   </section>
 
