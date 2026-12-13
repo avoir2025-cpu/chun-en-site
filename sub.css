@@ -1539,11 +1539,17 @@ h1 em, h2 em, h3 em, .big em, .sec-h2 em, .final h2 em { white-space: nowrap; }
 @media (min-width: 760px) { .article-diagram { width: min(900px, calc(100vw - 40px)); margin-left: 50%; transform: translateX(-50%); } }
 
 /* 觀點清單：項目間留空、字重與內文一致 2026-07-21 */
-.article-body ul li { font-weight: 400; color: #CFC5B6; font-size: 1.05rem; line-height: 2.15; letter-spacing: 0.02em; }
-.article-body ul li + li { margin-top: 0.7em; }
+.article-body ul li, .article-body ol li { font-weight: 400; color: #CFC5B6; font-size: 1.05rem; line-height: 2.15; letter-spacing: 0.02em; }
+.article-body ul li + li, .article-body ol li + li { margin-top: 0.7em; }
+/* 12/13：清單與表格格子跟段落一樣避免孤字 */
+.article-body li, .article-body td, .article-body th { text-wrap: pretty; }
+/* 12/13：短格子（方案、規格、一千多）不被長格子擠成一字一行，表頭不斷行 */
+.article-body .tbl-scroll th { white-space: nowrap; }
+.article-body .tbl-scroll td { min-width: 5em; }
+.article-body .tbl-scroll td:first-child { min-width: 7em; }
 /* 11/26：全站 * reset 把 ul 的 padding 歸零，項目符號掛到內文欄外（手機只離螢幕邊 5px），
    清單後的段落也直接貼著最後一項。收回欄內、和段落一樣留下方間距 */
-.article-body > ul { padding-left: 1.3em; margin-bottom: 1.6rem; }
+.article-body > ul, .article-body > ol { padding-left: 1.3em; margin-bottom: 1.6rem; }
 
 /* 手機版示意圖：SVG 縮太小，改為左右滑動卡片 2026-07-21 */
 .diagram-cards, .dc-lead, .dc-takeaway { display: none; }
@@ -1554,7 +1560,7 @@ h1 em, h2 em, h3 em, .big em, .sec-h2 em, .final h2 em { white-space: nowrap; }
   .diagram-cards::-webkit-scrollbar { display: none; }
   .diagram-cards .dc { flex: 0 0 76%; scroll-snap-align: center; border: 1px solid rgba(201, 169, 110, 0.4); border-radius: 3px; padding: 1.4rem 1.1rem 1.2rem; background: rgba(201, 169, 110, 0.05); text-align: center; }
   .dc .dc-step { margin: 0 0 0.5rem; font-family: var(--serif-en); font-style: italic; font-size: 0.9rem; color: var(--paper-dim); }
-  .dc h4 { margin: 0 0 0.35rem; font-family: var(--serif-tc); font-weight: 400; font-size: 1.3rem; letter-spacing: 0.08em; color: var(--paper); }
+  .dc h4, .dc .dc-title { line-height: 1.35; margin: 0 0 0.35rem; font-family: var(--serif-tc); font-weight: 400; font-size: 1.3rem; letter-spacing: 0.08em; color: var(--paper); }
   .dc .dc-role { margin: 0 0 0.9rem; font-family: var(--sans-tc); font-weight: 400; font-size: 0.95rem; color: var(--gold-light); }
   .dc .dc-label { margin: 0 0 0.15rem; font-family: var(--sans-tc); font-weight: 400; font-size: 0.78rem; letter-spacing: 0.08em; color: var(--paper-dim); }
   .dc .dc-item { margin: 0; font-family: var(--sans-tc); font-weight: 400; font-size: 0.92rem; line-height: 2; color: var(--paper-dim); }
