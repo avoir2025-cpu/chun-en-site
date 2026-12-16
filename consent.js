@@ -3,7 +3,7 @@
    ============================================================
    - 首次造訪顯示編輯感深色橫幅（接受 / 僅必要）
    - 選擇存 localStorage；footer「Cookie 設定」可隨時重開
-   - 「接受」後才載入：GA4、Meta Pixel、LinkedIn Insight Tag、Elfsight 評論
+   - 「接受」後才載入：GA4、Meta Pixel、Microsoft Clarity、LinkedIn Insight Tag、Elfsight 評論
    - 「僅必要」：評論區顯示靜態說明 + Google Maps 連結
    ============================================================ */
 (function () {
@@ -15,6 +15,9 @@
   var GA_ID = 'G-SDGX47Z79R';           // Google Analytics 4
   var META_PIXEL_ID = '1974244583279228'; // Meta Pixel 資料集「CHUN.EN Web」（2026-08-16 啟用）
   var LINKEDIN_PARTNER_ID = '';          // LinkedIn Insight Tag（投放前填入）
+  var CLARITY_ID = 'ztqlmr3ell';          // Microsoft Clarity 專案 ID（2026-12-16 user 同意安裝；空字串＝不載入）
+  /* Clarity 不載入的頁：會處理客人照片或個資的頁面，一律不錄 */
+  var CLARITY_SKIP = /^\/(scan|deploy)\/|^\/threads-data-deletion/;
   var ELFSIGHT_APP = 'elfsight-app-93473a4d-e044-4d20-a10b-664ca6a579f2';
 
   /* ========== GA4 事件 → Meta 事件對照 ==========
@@ -165,6 +168,27 @@
       }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
       window.fbq('init', META_PIXEL_ID);
       window.fbq('track', 'PageView');
+    }
+    /* --- Microsoft Clarity ---
+       用途：熱圖、捲動深度、互動錄影，以及 Clarity 的 AI Visibility 儀表板。
+       - 只在按「接受」後載入（Clarity 會設 Cookie、會錄互動），寫在 loadTrackers 裡自然受同意閘管。
+       - 內部流量不載入：自己人的點擊與錄影會讓熱圖失真，和 Pixel 同理。
+       - /scan/、/deploy/ 會處理客人照片，/threads-data-deletion 有確認碼，這幾頁完全不載入。
+       - 表單輸入值 Clarity 預設就會遮蔽；apply.html 的表單另外加 data-clarity-mask 整段遮。
+       - 效能：瀏覽器閒置才插入，不搶首屏載入。 */
+    if (CLARITY_ID && !window.__clarityLoaded && !isInternal() &&
+        !CLARITY_SKIP.test(window.location.pathname)) {
+      window.__clarityLoaded = true;
+      var loadClarity = function () {
+        /* Microsoft 官方 snippet（含載入前的呼叫佇列，不要改寫） */
+        (function (c, l, a, r, i, t, y) {
+          c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+          t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+          y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+        })(window, document, 'clarity', 'script', CLARITY_ID);
+      };
+      if ('requestIdleCallback' in window) { window.requestIdleCallback(loadClarity, { timeout: 4000 }); }
+      else { setTimeout(loadClarity, 2000); }
     }
     /* --- LinkedIn Insight Tag --- */
     if (LINKEDIN_PARTNER_ID && !window.__liLoaded) {
