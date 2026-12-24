@@ -156,21 +156,42 @@ function renderPicker() {
     b.appendChild(el('span', null, p.short_name || p.display_name));   /* 手機省寬度，其餘畫面一律 display_name */
     if (!p.is_active) b.appendChild(el('span', 'ph', '即將開放'));
     b.disabled = !p.is_active;
-    b.title = p.tagline || '';
+    b.setAttribute('aria-pressed', String(p.id === state.platform));
     b.addEventListener('click', () => { state.platform = p.id; state.mode = null; renderPicker(); });
     row.appendChild(b);
   });
+  /* 平台說明原本只放在 title（滑鼠停留才看得到，手機看不到），改成選中後直接顯示 */
+  const cur = SPECS.index.platforms.find((p) => p.id === state.platform);
+  $('platTagline').textContent = (cur && cur.tagline) || '';
 
   const spec = platformSpec();
 
+  /* 版位選項卡＝唯一能點的那排。示意圖放在這裡（原本放在不能點的規格卡上，
+     最吸睛的東西反而點了沒反應）。英文小標 subtitle 保留在 JSON，畫面不顯示。 */
   const grid = $('modeGrid');
   grid.innerHTML = '';
   spec.modes.forEach((m) => {
-    const b = el('button', 'mode' + (m.id === state.mode ? ' on' : ''));
-    b.appendChild(el('span', 'm-en', m.subtitle));
-    b.appendChild(el('div', 'm-tc', m.display_name));
+    const b = el('button', 'mode' + (m.id === state.mode ? ' on' : '') + (m.recommended ? ' rec' : ''));
+    const dias = el('div', 'm-dias');
+    dias.setAttribute('aria-hidden', 'true');
+    m.slots.forEach((id) => {
+      const s = slotSpec(id);
+      if (!s) return;
+      const d = el('div', 'm-dia');
+      d.style.setProperty('--ar', `${s.output.width} / ${s.output.height}`);
+      d.appendChild(diagramFor(s));
+      dias.appendChild(d);
+    });
+    b.appendChild(dias);
+    const head = el('div', 'm-head');
+    head.appendChild(el('span', 'm-tc', m.display_name));
+    if (m.recommended) head.appendChild(el('span', 'm-rec', '建議'));
+    b.appendChild(head);
     b.appendChild(el('p', 'm-sum', m.summary));
-    if (m.recommended) b.appendChild(el('span', 'm-rec', '建議'));
+    b.appendChild(el('span', 'm-size', m.slots.map((id) => {
+      const s = slotSpec(id);
+      return s ? `${s.display_name} ${s.output.width}×${s.output.height}` : '';
+    }).filter(Boolean).join('・')));
     b.addEventListener('click', () => {
       state.mode = m.id;
       state.queue = m.slots.slice();
@@ -203,23 +224,23 @@ function slotCard(s) {
   c.appendChild(t);
 
   c.appendChild(el('div', 'sc-size',
-    `${s.output.width} × ${s.output.height}　${s.output.aspect_ratio}　最低有效 ${s.minimum_effective.width}px`));
+    `${s.output.width} × ${s.output.height}（${s.output.aspect_ratio}）`));
   c.appendChild(el('p', 'sc-purpose', s.card.purpose));
 
   const ov = s.avatar_overlap;
   const meta = el('div', 'sc-meta');
   [['建議照片', s.card.shot_type],
    ['主體位置', s.card.subject_position],
-   ['頭像遮擋', ov ? `有，約 ${ov.width}×${ov.height}（見疊層）` : '無'],
+   ['頭像遮擋', ov ? `有，約 ${ov.width}×${ov.height}（見疊層）` : null],   /* 不適用的列不顯示 */
    ['顯示形狀', s.display_shape === 'circle' ? '圓形（四角會被切掉）' : '矩形']
   ].forEach(([k, v]) => {
+    if (v == null) return;
     const d = el('div');
     d.appendChild(el('span', null, k));
     d.appendChild(el('p', null, v));
     meta.appendChild(d);
   });
   c.appendChild(meta);
-  c.appendChild(el('p', 'sc-ver', `規格版本 ${s.version}`));
   return c;
 }
 
@@ -229,7 +250,7 @@ function diagramFor(s) {
   const sk = Math.max(2, W / 220);
   const fs = Math.round(Math.max(Math.min(W, H) * 0.055, W * 0.032));
   const dash = `${(sk * 5).toFixed(0)} ${(sk * 4).toFixed(0)}`;
-  svg.appendChild(svgEl('rect', { x: 0, y: 0, width: W, height: H, fill: '#0D0A07', stroke: 'rgba(245,241,232,0.16)', 'stroke-width': sk * 0.8 }));
+  svg.appendChild(svgEl('rect', { x: 0, y: 0, width: W, height: H, fill: '#0A0A0A', stroke: 'rgba(245,241,232,0.16)', 'stroke-width': sk * 0.8 }));
 
   // 沒有圓形遮罩、也沒有遮擋區的版位（履歷照）：直接畫 guides 裡的安全範圍
   if (s.display_shape !== 'circle' && !s.avatar_overlap && !s.mobile_crop) {
@@ -252,15 +273,15 @@ function diagramFor(s) {
         d: `M0,0 H${W} V${H} H0 Z M${g.geometry.cx},${g.geometry.cy - g.geometry.r} a${g.geometry.r},${g.geometry.r} 0 1,0 0.01,0 Z`,
         fill: 'rgba(180,101,90,0.28)', 'fill-rule': 'evenodd'
       }));
-      svg.appendChild(svgEl('circle', { cx: g.geometry.cx, cy: g.geometry.cy, r: g.geometry.r, fill: 'none', stroke: '#A88A5C', 'stroke-width': sk }));
+      svg.appendChild(svgEl('circle', { cx: g.geometry.cx, cy: g.geometry.cy, r: g.geometry.r, fill: 'none', stroke: '#CDB283', 'stroke-width': sk }));
     }
     const sub = s.guides.find((x) => x.id === 'subject_zone');
     if (sub) svg.appendChild(svgEl('circle', { cx: sub.geometry.cx, cy: sub.geometry.cy, r: sub.geometry.r, fill: 'none', stroke: '#7FA37A', 'stroke-width': sk * 0.8, 'stroke-dasharray': dash }));
   } else {
     if (s.mobile_crop) {
       const m = s.mobile_crop;
-      svg.appendChild(svgEl('rect', { x: 0, y: 0, width: m.x, height: H, fill: 'rgba(20,16,11,0.72)' }));
-      svg.appendChild(svgEl('rect', { x: m.x + m.width, y: 0, width: W - m.x - m.width, height: H, fill: 'rgba(20,16,11,0.72)' }));
+      svg.appendChild(svgEl('rect', { x: 0, y: 0, width: m.x, height: H, fill: 'rgba(10,10,10,0.72)' }));
+      svg.appendChild(svgEl('rect', { x: m.x + m.width, y: 0, width: W - m.x - m.width, height: H, fill: 'rgba(10,10,10,0.72)' }));
       svg.appendChild(svgEl('rect', { x: m.x, y: 1, width: m.width, height: H - 2, fill: 'none', stroke: '#C9A96E', 'stroke-width': sk * 0.8, 'stroke-dasharray': dash }));
     }
     if (s.avatar_overlap) {
@@ -357,14 +378,18 @@ function scheduleApply() {
   requestAnimationFrame(() => { rafPending = false; applyTransform(); });
 }
 
-/* ---- 置中重設 ---- */
+/* ---- 預設位置 ----
+   水平置中；直式照片（人像居多）垂直方向改取上方 20%，
+   正中央裁會切到頭頂（2:3 原圖放進 1:1 版位時最明顯）。橫式照片維持置中。 */
+const PORTRAIT_TOP_BIAS = 0.2;
 function resetTransform(asset) {
   asset.transform = { zoom: 1, nx: 0, ny: 0 };
   const s = currentSlot();
   const f = frameSize();
   const sc = baseScale(asset, s);
+  const vBias = asset.workH > asset.workW ? PORTRAIT_TOP_BIAS : 0.5;
   asset.transform.nx = (f.w - asset.workW * sc) / 2 / f.w;
-  asset.transform.ny = (f.h - asset.workH * sc) / 2 / f.h;
+  asset.transform.ny = (f.h - asset.workH * sc) * vBias / f.h;
   asset.dirty = true;
 }
 
@@ -449,6 +474,34 @@ frameEl.addEventListener('wheel', (e) => {
   scheduleApply();
 }, { passive: false });
 
+/* 鍵盤：方向鍵微調位置（Shift 加大步距），+／- 縮放。拖曳以外的替代操作。 */
+frameEl.addEventListener('keydown', (e) => {
+  const asset = currentAsset();
+  if (!asset) return;
+  const L = layout(asset, currentSlot());
+  const step = (e.shiftKey ? 0.1 : 0.02);
+  const mv = { ArrowLeft: [step, 0], ArrowRight: [-step, 0], ArrowUp: [0, step], ArrowDown: [0, -step] }[e.key];
+  if (mv) {
+    e.preventDefault();
+    /* 方向鍵＝「看那一邊」：按右鍵畫面往右看，影像往左移 */
+    setTransform(asset, { nx: (L.ox + mv[0] * L.f.w) / L.f.w, ny: (L.oy + mv[1] * L.f.h) / L.f.h });
+    scheduleApply();
+    return;
+  }
+  if (e.key === '+' || e.key === '=' || e.key === '-' || e.key === '_') {
+    e.preventDefault();
+    zoomBy(asset, (e.key === '+' || e.key === '=') ? 1.1 : 1 / 1.1);
+  }
+});
+
+function zoomBy(asset, k) {
+  const f = frameSize();
+  zoomAt(asset, asset.transform.zoom * k, f.w / 2, f.h / 2);
+  scheduleApply();
+}
+$('btnZoomIn').addEventListener('click', () => { const a = currentAsset(); if (a) zoomBy(a, 1.1); });
+$('btnZoomOut').addEventListener('click', () => { const a = currentAsset(); if (a) zoomBy(a, 1 / 1.1); });
+
 new ResizeObserver(() => { if (state.screen === 'crop') scheduleApply(); }).observe(frameEl);
 
 /* ================= §7 裁切畫面 ================= */
@@ -464,11 +517,14 @@ function renderCrop() {
   frame.style.width = `min(100%, calc(var(--frame-cap, 60vh) * ${(s.output.width / s.output.height).toFixed(4)}))`;
 
   const img = $('sourceImg');
+  /* 同一個版位的照片跨平台共用：換平台時明講「已沿用」，不讓人以為卡住或弄錯 */
+  $('reuseNote').hidden = !(asset && asset.platform && asset.platform !== state.platform);
   if (asset) {
     img.src = asset.url;
     img.hidden = false;
     $('dropzone').hidden = true;
     $('controls').hidden = false;
+    frame.tabIndex = 0;
     $('zoom').disabled = false;
     $('btnReset').disabled = false;
     $('zoom').value = Math.round(asset.transform.zoom * 100);
@@ -479,12 +535,13 @@ function renderCrop() {
     img.hidden = true;
     $('dropzone').hidden = false;
     $('controls').hidden = true;
+    frame.removeAttribute('tabindex');
   }
 
-  // 下一步按鈕：不是最後一個版位就標明接下來編輯什麼
+  // 下一步按鈕：不是最後一個版位就標明下一張是什麼
   $('btnToNext').textContent = state.cursor < state.queue.length - 1
-    ? `下一步：編輯${slotSpec(state.queue[state.cursor + 1]).display_name}`
-    : '預覽實際效果';
+    ? `下一張：${slotSpec(state.queue[state.cursor + 1]).display_name}`
+    : '下一步：檢視效果';
 
   renderGuides(s);
   renderGuideToggles(s);
@@ -539,7 +596,7 @@ function renderGuides(s) {
   const sk = Math.max(2.5, W / 200);
   const fs = Math.round(Math.max(Math.min(W, H) * 0.045, W * 0.03));
   const dash = `${(sk * 5).toFixed(0)} ${(sk * 4).toFixed(0)}`;
-  const TONE = { danger: '#B4655A', warn: '#C9A96E', safe: '#7FA37A', info: '#8B7D6B' };
+  const TONE = { danger: '#B4655A', warn: '#C9A96E', safe: '#7FA37A', info: '#9E9A92' };
 
   s.guides.forEach((g) => {
     if (state.guidesOn[g.id] === false) return;
@@ -548,9 +605,9 @@ function renderGuides(s) {
     if (g.kind === 'circle_mask') {
       svg.appendChild(svgEl('path', {
         d: `M0,0 H${W} V${H} H0 Z M${geo.cx},${geo.cy - geo.r} a${geo.r},${geo.r} 0 1,0 0.01,0 Z`,
-        fill: 'rgba(20,16,11,0.66)', 'fill-rule': 'evenodd'
+        fill: 'rgba(10,10,10,0.66)', 'fill-rule': 'evenodd'
       }));
-      svg.appendChild(svgEl('circle', { cx: geo.cx, cy: geo.cy, r: geo.r, fill: 'none', stroke: '#A88A5C', 'stroke-width': sk * 1.1 }));
+      svg.appendChild(svgEl('circle', { cx: geo.cx, cy: geo.cy, r: geo.r, fill: 'none', stroke: '#CDB283', 'stroke-width': sk * 1.1 }));
     } else if (g.kind === 'circle') {
       svg.appendChild(svgEl('circle', { cx: geo.cx, cy: geo.cy, r: geo.r, fill: 'none', stroke: col, 'stroke-width': sk, 'stroke-dasharray': dash }));
     } else if (g.kind === 'rect') {
@@ -562,8 +619,8 @@ function renderGuides(s) {
       }));
       svg.appendChild(svgText(geo.x + geo.width / 2, geo.y + geo.height / 2 + fs * 0.35, g.label, fs, col));
     } else if (g.kind === 'outside_rect') {
-      svg.appendChild(svgEl('rect', { x: 0, y: 0, width: geo.x, height: H, fill: 'rgba(20,16,11,0.72)' }));
-      svg.appendChild(svgEl('rect', { x: geo.x + geo.width, y: 0, width: W - geo.x - geo.width, height: H, fill: 'rgba(20,16,11,0.72)' }));
+      svg.appendChild(svgEl('rect', { x: 0, y: 0, width: geo.x, height: H, fill: 'rgba(10,10,10,0.72)' }));
+      svg.appendChild(svgEl('rect', { x: geo.x + geo.width, y: 0, width: W - geo.x - geo.width, height: H, fill: 'rgba(10,10,10,0.72)' }));
       svg.appendChild(svgEl('rect', { x: geo.x + 1, y: 1, width: geo.width - 2, height: H - 2, fill: 'none', stroke: col, 'stroke-width': sk * 0.85, 'stroke-dasharray': dash }));
       svg.appendChild(svgText(geo.x / 2, H / 2, '手機裁掉', Math.round(fs * 0.8), col));
     } else if (g.kind === 'crosshair') {
@@ -585,9 +642,9 @@ function renderGuides(s) {
         });
         img.setAttribute('href', avUrl);
         svg.appendChild(img);
-        svg.appendChild(svgEl('circle', { cx: geo.cx, cy: geo.cy, r: geo.r, fill: 'none', stroke: 'rgba(20,16,11,0.55)', 'stroke-width': sk * 1.6 }));
+        svg.appendChild(svgEl('circle', { cx: geo.cx, cy: geo.cy, r: geo.r, fill: 'none', stroke: 'rgba(10,10,10,0.55)', 'stroke-width': sk * 1.6 }));
       } else {
-        svg.appendChild(svgEl('circle', { cx: geo.cx, cy: geo.cy, r: geo.r, fill: 'rgba(20,16,11,0.35)', stroke: col, 'stroke-width': sk, 'stroke-dasharray': dash }));
+        svg.appendChild(svgEl('circle', { cx: geo.cx, cy: geo.cy, r: geo.r, fill: 'rgba(10,10,10,0.35)', stroke: col, 'stroke-width': sk, 'stroke-dasharray': dash }));
         svg.appendChild(svgText(geo.cx, geo.cy + fs * 0.35, '頭像', fs, col));
       }
       if (g.show_name) {
@@ -599,7 +656,7 @@ function renderGuides(s) {
         nm.setAttribute('stroke-width', sk * 0.9);
         svg.appendChild(nm);
         const st = svgText(geo.cx, geo.cy + geo.r + fs * 3.6,
-          state.headline.trim() || (cfg.placeholder && cfg.placeholder.headline) || '狀態訊息', Math.round(fs * 0.9), '#CFC5B4');
+          state.headline.trim() || (cfg.placeholder && cfg.placeholder.headline) || '狀態訊息', Math.round(fs * 0.9), '#CBC8C1');
         st.setAttribute('paint-order', 'stroke');
         st.setAttribute('stroke', 'rgba(0,0,0,0.55)');
         st.setAttribute('stroke-width', sk * 0.7);
@@ -615,6 +672,7 @@ function renderGuideToggles(s) {
   s.guides.forEach((g) => {
     if (state.guidesOn[g.id] === undefined) state.guidesOn[g.id] = g.default_on !== false;
     const b = el('button', 'gt' + (state.guidesOn[g.id] ? ' on' : ''));
+    b.setAttribute('aria-pressed', String(!!state.guidesOn[g.id]));
     b.dataset.tone = g.tone;
     b.title = g.description || '';
     b.appendChild(el('span', 'sw-dot'));
@@ -645,7 +703,7 @@ function refreshReadouts(s, asset) {
   if (!asset) {
     $('resSource').textContent = '－';
     $('resEffective').textContent = '－';
-    setStatus('idle', '尚未上傳照片', '上傳後立即判斷這張照片是否撐得起這個版位。');
+    setStatus('idle', '還沒放照片', '放上照片後，馬上檢查尺寸夠不夠這個版位用。');
     $('btnToNext').disabled = true;
     drawMiniPreviews(s, null);
     return;
@@ -665,17 +723,23 @@ function judge(effW, s) {
   const t = s.resolution_tiers;
   const st = SPECS.index.resolution_status;
   const need = s.output.width;
-  if (effW >= t.good) return { tone: st.good.tone, label: st.good.label, msg: `裁切後有效寬度 ${effW}px，足以支撐 ${need}px 的輸出，平台縮圖後仍然清楚。` };
+  if (effW >= t.good) return { tone: st.good.tone, label: st.good.label, msg: `裁切後寬 ${effW}px，比這個版位需要的 ${need}px 多，尺寸夠用。` };
   if (effW >= t.acceptable) return { tone: st.acceptable.tone, label: st.acceptable.label, msg: `裁切後只保留 ${effW}px，此版位建議至少 ${need}px。手機可接受，桌面可能略糊。請減少放大比例，或更換原始檔。` };
   if (effW >= t.poor) return { tone: st.poor.tone, label: st.poor.label, msg: `裁切後只保留 ${effW}px，低於此版位建議的 ${need}px。請減少放大比例，或更換解析度更高的原始檔。` };
   return { tone: st.unusable.tone, label: st.unusable.label, msg: `裁切後只保留 ${effW}px，低於最低需求 ${s.minimum_effective.width}px。請減少放大比例，或更換原始檔。` };
 }
 
+/* 螢幕報讀：拖曳時訊息每格都在變，只在「判斷結果」換檔時念一次，避免洗版 */
+let srLast = '';
 function setStatus(tone, label, msg) {
   const chip = $('statusChip');
   chip.dataset.tone = tone;
   chip.textContent = label;
   $('statusMsg').textContent = msg;
+  if (label !== srLast) {
+    srLast = label;
+    $('srStatus').textContent = `尺寸檢查：${label}`;
+  }
 }
 
 /* ---- 即時成品預覽（canvas，畫的是真正的裁切結果） ---- */
@@ -709,7 +773,7 @@ function drawMiniPreviews(s, asset) {
   miniCanvases.forEach((cv) => {
     const ctx = cv.getContext('2d');
     ctx.clearRect(0, 0, cv.width, cv.height);
-    ctx.fillStyle = '#0D0A07';
+    ctx.fillStyle = '#0A0A0A';
     ctx.fillRect(0, 0, cv.width, cv.height);
     if (!asset) return;
     const c = cropRect(asset, s);
@@ -722,7 +786,11 @@ const dropzone = $('dropzone');
 const filePicker = $('filePicker');
 
 dropzone.addEventListener('click', () => filePicker.click());
+dropzone.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); filePicker.click(); }
+});
 $('btnReplace').addEventListener('click', () => filePicker.click());
+$('btnReuseReplace').addEventListener('click', () => filePicker.click());
 ['dragenter', 'dragover'].forEach((ev) => dropzone.addEventListener(ev, (e) => { e.preventDefault(); dropzone.classList.add('drag'); }));
 ['dragleave', 'drop'].forEach((ev) => dropzone.addEventListener(ev, (e) => { e.preventDefault(); dropzone.classList.remove('drag'); }));
 dropzone.addEventListener('drop', (e) => { if (e.dataTransfer.files && e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]); });
@@ -785,6 +853,7 @@ async function handleFile(file) {
     srcRatio: natW / workW,     // 工作圖像素 → 原始像素的換算
     downsampled,
     transform: { zoom: 1, nx: 0, ny: 0 },
+    platform: state.platform,   // 上傳時所在平台；換平台沿用時顯示提示
     dirty: true
   };
 
@@ -861,10 +930,17 @@ $('zoom').addEventListener('input', (e) => {
 });
 
 /* ================= §8 舞台畫面 ================= */
+/* 手機進來預設看手機版（原本一律桌面版，手機使用者要自己切） */
+if (window.matchMedia('(max-width: 640px)').matches) state.stageView = 'mobile';
+function syncStageSwitch() {
+  document.querySelectorAll('.sw').forEach((x) => {
+    const on = x.dataset.view === state.stageView;
+    x.classList.toggle('on', on);
+    x.setAttribute('aria-pressed', String(on));
+  });
+}
 document.querySelectorAll('.sw').forEach((b) => {
   b.addEventListener('click', () => {
-    document.querySelectorAll('.sw').forEach((x) => x.classList.remove('on'));
-    b.classList.add('on');
     state.stageView = b.dataset.view;
     renderStage();
   });
@@ -914,6 +990,7 @@ const STAGE_TEMPLATES = {
 };
 /* 桌面／手機切換與 A/B 對這些模板沒有意義 */
 const SINGLE_VIEW_TEMPLATES = ['avatar_matrix', 'line_profile', 'ig_grid', 'yt_channel', 'gbp_card'];
+const HEADLINE_LABEL = { line_profile: '狀態訊息', ig_grid: '簡介', resume_card: '應徵職務', gbp_card: '商家類別' };
 
 function renderStage() {
   const cfg = platformSpec().stage;
@@ -924,6 +1001,14 @@ function renderStage() {
   const single = SINGLE_VIEW_TEMPLATES.includes(tpl);
   $('stageSwitch').hidden = single;
   $('compareLabel').hidden = single;
+  syncStageSwitch();
+  /* 第二個欄位在各平台代表的東西不同；頭像組、YouTube 的模擬畫面用不到，直接收起 */
+  const hl = HEADLINE_LABEL[tpl] || '職稱';
+  $('headlineLabel').hidden = tpl === 'avatar_matrix' || tpl === 'yt_channel';   // 這兩個模擬畫面不吃這個欄位
+  $('headlineLabel').querySelector('span').textContent = hl;
+  $('nameLabel').querySelector('span').textContent = tpl === 'gbp_card' ? '商家名稱' : '姓名';
+  const ph = (cfg.placeholder && cfg.placeholder.headline) || '';
+  $('fieldHeadline').placeholder = !ph || ph.includes('例：') ? ph : `例：${ph}`;
   const views = single ? ['desktop'] : (state.compare ? ['desktop', 'mobile'] : [state.stageView]);
   views.forEach((v) => area.appendChild(draw(cfg, v)));
   /* 預覽說明依平台而異（頭像疊橫幅、履歷小圖、九宮格…要看的東西不一樣），
@@ -976,7 +1061,7 @@ function mockProfile(cfg, view) {
   card.appendChild(body);
 
   wrapEl.appendChild(card);
-  wrapEl.appendChild(el('div', 'mock-cap', view === 'desktop' ? 'Desktop' : 'Mobile'));
+  wrapEl.appendChild(el('div', 'mock-cap', view === 'desktop' ? '桌面版' : '手機版'));
   return wrapEl;
 }
 
@@ -1027,7 +1112,7 @@ function mockResumeCard(cfg, view) {
   });
 
   wrapEl.appendChild(card);
-  wrapEl.appendChild(el('div', 'mock-cap', view === 'desktop' ? 'Desktop' : 'Mobile'));
+  wrapEl.appendChild(el('div', 'mock-cap', view === 'desktop' ? '桌面版' : '手機版'));
   return wrapEl;
 }
 
@@ -1319,7 +1404,7 @@ function renderStageActions() {
     b.addEventListener('click', () => { state.cursor = i; go('crop'); });
     box.appendChild(b);
   });
-  const next = el('button', 'btn btn-gold', '前往下載');
+  const next = el('button', 'btn btn-gold', '確認，前往下載');
   next.addEventListener('click', () => go('export'));
   box.appendChild(next);
 }
@@ -1354,7 +1439,7 @@ async function exportLineProfileBlob(cfg) {
   const cv = document.createElement('canvas');
   cv.width = W; cv.height = H;
   const ctx = cv.getContext('2d');
-  ctx.fillStyle = '#1C1710';
+  ctx.fillStyle = '#1B1B1B';
   ctx.fillRect(0, 0, W, H);
 
   try { await document.fonts.ready; } catch (e) { /* 字型未就緒不影響輸出 */ }
@@ -1365,7 +1450,7 @@ async function exportLineProfileBlob(cfg) {
     if (state.assets.background) {
       ctx.drawImage(renderCropCanvas('background', phoneW, phoneH), x, pad);
     } else {
-      ctx.fillStyle = '#0D0A07';
+      ctx.fillStyle = '#0A0A0A';
       ctx.fillRect(x, pad, phoneW, phoneH);
     }
     // 頭像＋姓名疊中央帶（位置與大小同 guide 座標）
@@ -1374,10 +1459,10 @@ async function exportLineProfileBlob(cfg) {
     const cy = pad + phoneH * geo.cyr;
     const r = Math.round(phoneW * geo.rr);
     ctx.save();
-    ctx.beginPath(); ctx.arc(cx, cy, r + 5, 0, Math.PI * 2); ctx.fillStyle = 'rgba(20,16,11,0.55)'; ctx.fill();
+    ctx.beginPath(); ctx.arc(cx, cy, r + 5, 0, Math.PI * 2); ctx.fillStyle = 'rgba(10,10,10,0.55)'; ctx.fill();
     ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.clip();
     if (state.assets.avatar) ctx.drawImage(renderCropCanvas('avatar', r * 2, r * 2), cx - r, cy - r);
-    else { ctx.fillStyle = '#241D14'; ctx.fillRect(cx - r, cy - r, r * 2, r * 2); }
+    else { ctx.fillStyle = '#232323'; ctx.fillRect(cx - r, cy - r, r * 2, r * 2); }
     ctx.restore();
     ctx.textAlign = 'center';
     ctx.fillStyle = '#F5F1E8';
@@ -1385,7 +1470,7 @@ async function exportLineProfileBlob(cfg) {
     ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 8;
     ctx.fillText(state.name.trim() || cfg.placeholder.name, cx, cy + r + 52);
     ctx.font = '400 22px "Noto Sans TC", sans-serif';
-    ctx.fillStyle = '#CFC5B4';
+    ctx.fillStyle = '#CBC8C1';
     ctx.fillText(state.headline.trim() || cfg.placeholder.headline, cx, cy + r + 90);
     ctx.shadowBlur = 0;
     ctx.textAlign = 'left';
@@ -1394,31 +1479,31 @@ async function exportLineProfileBlob(cfg) {
 
   if (hasVoom) {
     const top = pad + 60;
-    ctx.fillStyle = '#241D14';
+    ctx.fillStyle = '#232323';
     ctx.fillRect(x, top, voomW, voomW + 150);
     // header
     const ar = 26, acx = x + 24 + ar, acy = top + 24 + ar;
     ctx.save();
     ctx.beginPath(); ctx.arc(acx, acy, ar, 0, Math.PI * 2); ctx.clip();
     if (state.assets.avatar) ctx.drawImage(renderCropCanvas('avatar', ar * 2, ar * 2), acx - ar, acy - ar);
-    else { ctx.fillStyle = '#0D0A07'; ctx.fillRect(acx - ar, acy - ar, ar * 2, ar * 2); }
+    else { ctx.fillStyle = '#0A0A0A'; ctx.fillRect(acx - ar, acy - ar, ar * 2, ar * 2); }
     ctx.restore();
     ctx.fillStyle = '#F5F1E8';
     ctx.font = '400 24px "Noto Sans TC", sans-serif';
     ctx.fillText(state.name.trim() || cfg.placeholder.name, x + 24 + ar * 2 + 16, acy - 2);
-    ctx.fillStyle = '#8B7D6B';
+    ctx.fillStyle = '#9E9A92';
     ctx.font = '400 18px "Noto Sans TC", sans-serif';
     ctx.fillText('剛剛', x + 24 + ar * 2 + 16, acy + 24);
     // image
     const iy = top + 24 + ar * 2 + 20;
     if (state.assets.voom) ctx.drawImage(renderCropCanvas('voom', voomW - 48, voomW - 48), x + 24, iy);
-    else { ctx.fillStyle = '#0D0A07'; ctx.fillRect(x + 24, iy, voomW - 48, voomW - 48); }
-    ctx.fillStyle = '#8B7D6B';
+    else { ctx.fillStyle = '#0A0A0A'; ctx.fillRect(x + 24, iy, voomW - 48, voomW - 48); }
+    ctx.fillStyle = '#9E9A92';
     ctx.font = '400 20px "Noto Sans TC", sans-serif';
     ctx.fillText('♡ 123　💬 8　↗ 分享', x + 24, iy + voomW - 48 + 42);
   }
 
-  ctx.fillStyle = '#8B7D6B';
+  ctx.fillStyle = '#9E9A92';
   ctx.font = '400 18px "Noto Sans TC", sans-serif';
   ctx.fillText(cfg.disclaimer, pad, H - 24);
 
@@ -1432,7 +1517,7 @@ async function exportAvatarMatrixBlob(cfg) {
   const cv = document.createElement('canvas');
   cv.width = W; cv.height = H;
   const ctx = cv.getContext('2d');
-  ctx.fillStyle = '#1C1710';
+  ctx.fillStyle = '#1B1B1B';
   ctx.fillRect(0, 0, W, H);
 
   try { await document.fonts.ready; } catch (e) { /* 字型未就緒不影響輸出 */ }
@@ -1441,7 +1526,7 @@ async function exportAvatarMatrixBlob(cfg) {
   ctx.fillStyle = '#F5F1E8';
   ctx.font = '400 40px "Noto Serif TC", serif';
   ctx.fillText(state.name.trim() || cfg.placeholder.name, pad, 88);
-  ctx.fillStyle = '#A88A5C';
+  ctx.fillStyle = '#CDB283';
   ctx.font = '400 22px "Noto Sans TC", sans-serif';
   ctx.fillText('商務頭像組｜各平台常見顯示尺寸', pad, 126);
 
@@ -1458,17 +1543,17 @@ async function exportAvatarMatrixBlob(cfg) {
       ctx.drawImage(ac, cx - r, cy - r, r * 2, r * 2);
       ctx.restore();
     }
-    ctx.fillStyle = '#CFC5B4';
+    ctx.fillStyle = '#CBC8C1';
     ctx.font = '400 19px "Noto Sans TC", sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText(t.label.length > 10 ? t.label.slice(0, 9) + '…' : t.label, cx, 340);
-    ctx.fillStyle = '#8B7D6B';
+    ctx.fillStyle = '#9E9A92';
     ctx.font = '400 16px "Noto Sans TC", sans-serif';
     ctx.fillText(t.display_note, cx, 368);
     ctx.textAlign = 'left';
   });
 
-  ctx.fillStyle = '#8B7D6B';
+  ctx.fillStyle = '#9E9A92';
   ctx.font = '400 18px "Noto Sans TC", sans-serif';
   ctx.fillText(cfg.disclaimer, pad, H - 26);
 
@@ -1481,7 +1566,7 @@ function drawCropped(ctx, slotId, crop, dx, dy, dw) {
   const s = slotSpec(slotId);
   const dh = Math.round(dw * crop.height / crop.width);
   if (!state.assets[slotId]) {
-    ctx.fillStyle = '#0D0A07';
+    ctx.fillStyle = '#0A0A0A';
     ctx.fillRect(dx, dy, dw, dh);
     return dh;
   }
@@ -1496,13 +1581,13 @@ function stageHeader(ctx, cfg, pad, title) {
   ctx.fillStyle = '#F5F1E8';
   ctx.font = '400 40px "Noto Serif TC", serif';
   ctx.fillText(state.name.trim() || cfg.placeholder.name, pad, 88);
-  ctx.fillStyle = '#A88A5C';
+  ctx.fillStyle = '#CDB283';
   ctx.font = '400 22px "Noto Sans TC", sans-serif';
   ctx.fillText(title, pad, 126);
 }
 
 function stageFooter(ctx, cfg, pad, W, H) {
-  ctx.fillStyle = '#8B7D6B';
+  ctx.fillStyle = '#9E9A92';
   ctx.font = '400 18px "Noto Sans TC", sans-serif';
   ctx.textAlign = 'left';
   const max = W - pad * 2;
@@ -1527,7 +1612,7 @@ async function exportIgGridBlob(cfg) {
   const cv = document.createElement('canvas');
   cv.width = W; cv.height = H;
   const ctx = cv.getContext('2d');
-  ctx.fillStyle = '#1C1710';
+  ctx.fillStyle = '#1B1B1B';
   ctx.fillRect(0, 0, W, H);
   try { await document.fonts.ready; } catch (e) { /* 字型未就緒不影響輸出 */ }
   stageHeader(ctx, cfg, pad, 'Instagram｜動態貼文 vs 個人檔案九宮格');
@@ -1536,9 +1621,9 @@ async function exportIgGridBlob(cfg) {
   if (ps) {
     drawCropped(ctx, 'post', { x: 0, y: 0, width: ps.output.width, height: ps.output.height }, pad, top, postW);
   } else {
-    ctx.fillStyle = '#0D0A07'; ctx.fillRect(pad, top, postW, postH);
+    ctx.fillStyle = '#0A0A0A'; ctx.fillRect(pad, top, postW, postH);
   }
-  ctx.fillStyle = '#CFC5B4';
+  ctx.fillStyle = '#CBC8C1';
   ctx.font = '400 19px "Noto Sans TC", sans-serif';
   ctx.fillText('動態貼文　4:5 完整顯示', pad, top + postH + 34);
 
@@ -1553,7 +1638,7 @@ async function exportIgGridBlob(cfg) {
         { x: Math.round((ps.output.width - cw) / 2), y: 0, width: cw, height: ps.output.height },
         cx, cy, cellW);
     } else {
-      ctx.fillStyle = '#241D14';
+      ctx.fillStyle = '#232323';
       ctx.fillRect(cx, cy, cellW, cellH);
     }
   }
@@ -1583,7 +1668,7 @@ async function exportYtChannelBlob(cfg) {
   const cv = document.createElement('canvas');
   cv.width = W; cv.height = H;
   const ctx = cv.getContext('2d');
-  ctx.fillStyle = '#1C1710';
+  ctx.fillStyle = '#1B1B1B';
   ctx.fillRect(0, 0, W, H);
   try { await document.fonts.ready; } catch (e) { /* 字型未就緒不影響輸出 */ }
   stageHeader(ctx, cfg, pad, 'YouTube 頻道橫幅｜同一張圖，三種裝置看到的範圍');
@@ -1591,14 +1676,14 @@ async function exportYtChannelBlob(cfg) {
   let y = 170;
   rows.forEach(({ d, dw, dh }) => {
     if (bs) drawCropped(ctx, 'banner', d.crop, pad, y, dw);
-    else { ctx.fillStyle = '#0D0A07'; ctx.fillRect(pad, y, dw, dh); }
+    else { ctx.fillStyle = '#0A0A0A'; ctx.fillRect(pad, y, dw, dh); }
     ctx.strokeStyle = 'rgba(245,241,232,0.18)';
     ctx.lineWidth = 1;
     ctx.strokeRect(pad + 0.5, y + 0.5, dw - 1, dh - 1);
     ctx.fillStyle = '#F5F1E8';
     ctx.font = '400 22px "Noto Sans TC", sans-serif';
     ctx.fillText(d.label, pad, y + dh + 32);
-    ctx.fillStyle = '#8B7D6B';
+    ctx.fillStyle = '#9E9A92';
     ctx.font = '400 18px "Noto Sans TC", sans-serif';
     ctx.fillText(d.note, pad + 80, y + dh + 32);
     y += dh + 76;
@@ -1622,31 +1707,31 @@ async function exportGbpCardBlob(cfg) {
   const cv = document.createElement('canvas');
   cv.width = W; cv.height = H;
   const ctx = cv.getContext('2d');
-  ctx.fillStyle = '#1C1710';
+  ctx.fillStyle = '#1B1B1B';
   ctx.fillRect(0, 0, W, H);
   try { await document.fonts.ready; } catch (e) { /* 字型未就緒不影響輸出 */ }
   stageHeader(ctx, cfg, pad, 'Google 商家檔案｜搜尋資訊卡示意');
 
   if (cs) drawCropped(ctx, 'cover', { x: 0, y: 0, width: cs.output.width, height: cs.output.height }, pad, top, cardW);
-  else { ctx.fillStyle = '#0D0A07'; ctx.fillRect(pad, top, cardW, coverH); }
+  else { ctx.fillStyle = '#0A0A0A'; ctx.fillRect(pad, top, cardW, coverH); }
 
-  ctx.fillStyle = '#241D14';
+  ctx.fillStyle = '#232323';
   ctx.fillRect(pad, top + coverH, cardW, bodyH);
   const lr = 46, lcx = pad + 40 + lr, lcy = top + coverH + 75;
   ctx.save();
   ctx.beginPath(); ctx.arc(lcx, lcy, lr, 0, Math.PI * 2); ctx.clip();
   if (state.assets.logo) ctx.drawImage(renderCropCanvas('logo', lr * 2, lr * 2), lcx - lr, lcy - lr);
-  else { ctx.fillStyle = '#14100B'; ctx.fillRect(lcx - lr, lcy - lr, lr * 2, lr * 2); }
+  else { ctx.fillStyle = '#121212'; ctx.fillRect(lcx - lr, lcy - lr, lr * 2, lr * 2); }
   ctx.restore();
 
   const tx = lcx + lr + 28;
   ctx.fillStyle = '#F5F1E8';
   ctx.font = '400 30px "Noto Serif TC", serif';
   ctx.fillText(state.name.trim() || cfg.placeholder.name, tx, lcy - 8);
-  ctx.fillStyle = '#CFC5B4';
+  ctx.fillStyle = '#CBC8C1';
   ctx.font = '400 20px "Noto Sans TC", sans-serif';
   ctx.fillText(state.headline.trim() || cfg.placeholder.headline, tx, lcy + 24);
-  ctx.fillStyle = '#8B7D6B';
+  ctx.fillStyle = '#9E9A92';
   ctx.font = '400 18px "Noto Sans TC", sans-serif';
   ctx.fillText(cfg.placeholder.meta, tx, lcy + 54);
 
@@ -1671,7 +1756,7 @@ async function exportResumeCardBlob(cfg) {
   const cv = document.createElement('canvas');
   cv.width = W; cv.height = H;
   const ctx = cv.getContext('2d');
-  ctx.fillStyle = '#1C1710';
+  ctx.fillStyle = '#1B1B1B';
   ctx.fillRect(0, 0, W, H);
 
   try { await document.fonts.ready; } catch (e) { /* 字型未就緒不影響輸出 */ }
@@ -1685,22 +1770,22 @@ async function exportResumeCardBlob(cfg) {
     if (state.assets[slotId]) {
       ctx.drawImage(renderCropCanvas(slotId, pw, ph), pad, top);
     } else {
-      ctx.fillStyle = '#0D0A07';
+      ctx.fillStyle = '#0A0A0A';
       ctx.fillRect(pad, top, pw, ph);
     }
 
     const tx = pad + pw + 60;
     ctx.textBaseline = 'alphabetic';
-    ctx.fillStyle = '#A88A5C';
+    ctx.fillStyle = '#CDB283';
     ctx.font = '400 24px "Noto Sans TC", sans-serif';
     ctx.fillText(`${s.display_name}　${s.output.width}×${s.output.height}`, tx, top + 40);
     ctx.fillStyle = '#F5F1E8';
     ctx.font = '400 44px "Noto Serif TC", serif';
     ctx.fillText(state.name.trim() || cfg.placeholder.name, tx, top + 108);
-    ctx.fillStyle = '#CFC5B4';
+    ctx.fillStyle = '#CBC8C1';
     ctx.font = '400 26px "Noto Serif TC", serif';
     ctx.fillText(state.headline.trim() || cfg.placeholder.headline, tx, top + 156);
-    ctx.fillStyle = '#8B7D6B';
+    ctx.fillStyle = '#9E9A92';
     ctx.font = '400 21px "Noto Sans TC", sans-serif';
     ctx.fillText(cfg.placeholder.meta, tx, top + 200);
 
@@ -1709,13 +1794,13 @@ async function exportResumeCardBlob(cfg) {
     if (px && state.assets[slotId]) {
       const ah = Math.round(px * s.output.height / s.output.width);
       ctx.drawImage(renderCropCanvas(slotId, px, ah), tx, top + 240);
-      ctx.fillStyle = '#8B7D6B';
+      ctx.fillStyle = '#9E9A92';
       ctx.font = '400 19px "Noto Sans TC", sans-serif';
       ctx.fillText(`平台實際顯示尺寸 ${px}×${ah}px`, tx + px + 20, top + 240 + ah / 2);
     }
   });
 
-  ctx.fillStyle = '#8B7D6B';
+  ctx.fillStyle = '#9E9A92';
   ctx.font = '400 19px "Noto Sans TC", sans-serif';
   ctx.fillText(cfg.disclaimer, pad, H - 26);
 
@@ -1736,14 +1821,14 @@ async function exportProfileHeaderBlob(cfg) {
   const cv = document.createElement('canvas');
   cv.width = W; cv.height = H;
   const ctx = cv.getContext('2d');
-  ctx.fillStyle = '#1C1710';
+  ctx.fillStyle = '#1B1B1B';
   ctx.fillRect(0, 0, W, H);
 
   if (state.assets.banner) {
     const bc = renderCropCanvas('banner', W, bandH);
     ctx.drawImage(bc, 0, 0);
   } else {
-    ctx.fillStyle = '#0D0A07';
+    ctx.fillStyle = '#0A0A0A';
     ctx.fillRect(0, 0, W, bandH);
   }
 
@@ -1754,7 +1839,7 @@ async function exportProfileHeaderBlob(cfg) {
     ctx.save();
     ctx.beginPath();
     ctx.arc(cx, cy, avD / 2 + 5, 0, Math.PI * 2);
-    ctx.fillStyle = '#1C1710';
+    ctx.fillStyle = '#1B1B1B';
     ctx.fill();
     ctx.beginPath();
     ctx.arc(cx, cy, avD / 2, 0, Math.PI * 2);
@@ -1769,10 +1854,10 @@ async function exportProfileHeaderBlob(cfg) {
   ctx.fillStyle = '#F5F1E8';
   ctx.font = '400 42px "Noto Serif TC", serif';
   ctx.fillText(state.name.trim() || cfg.placeholder.name, avL, baseY);
-  ctx.fillStyle = '#CFC5B4';
+  ctx.fillStyle = '#CBC8C1';
   ctx.font = '400 24px "Noto Serif TC", serif';
   ctx.fillText(state.headline.trim() || cfg.placeholder.headline, avL, baseY + 44);
-  ctx.fillStyle = '#8B7D6B';
+  ctx.fillStyle = '#9E9A92';
   ctx.font = '400 19px "Noto Sans TC", sans-serif';
   ctx.fillText(cfg.disclaimer, avL, H - 26);
 
@@ -1950,13 +2035,15 @@ function renderTargetExport(spec) {
     cb.checked = targetChecked(t);
     cb.addEventListener('change', () => {
       state.exportChecked[state.platform + ':' + t.id] = cb.checked;
+      keepDoneNote = !$('doneNote').hidden;
       renderExport();
     });
     lab.appendChild(cb);
-    const left = el('div');
-    left.appendChild(el('div', 'fn', targetFilename(t)));
-    left.appendChild(el('div', 'fm', `${t.label}　${t.width} × ${t.width}　${t.display_note}`));
+    const left = el('div', 'f-txt');
+    left.appendChild(fWhat(t.label, `${t.width} × ${t.width}`));
+    left.appendChild(el('div', 'fm', t.display_note));
     if (t.audience_note) left.appendChild(el('div', 'fm aud', t.audience_note));
+    left.appendChild(el('div', 'fn', targetFilename(t)));
     lab.appendChild(left);
     li.appendChild(lab);
 
@@ -1970,16 +2057,17 @@ function renderTargetExport(spec) {
       });
       li.appendChild(b);
     } else {
-      li.appendChild(el('span', 'fm', '未上傳'));
+      li.appendChild(el('span', 'fm', '還沒放照片'));
     }
     list.appendChild(li);
   });
 
   const pname = fillTemplate(spec.export.preview_naming.template, spec.export.preview_naming.fallback_name, state.name) + '.jpg';
   const li = el('li');
-  const left = el('div');
+  const left = el('div', 'f-txt');
+  left.appendChild(el('div', 'f-what', '效果預覽圖'));
+  left.appendChild(el('div', 'fm', '頭像在各平台縮小後的樣子，方便自己留底或傳給別人確認'));
   left.appendChild(el('div', 'fn', pname));
-  left.appendChild(el('div', 'fm', '效果預覽圖（各平台顯示尺寸）'));
   li.appendChild(left);
   const pb = el('button', 'btn btn-ghost sm', '下載');
   pb.disabled = !ready;
@@ -1998,10 +2086,19 @@ function renderTargetExport(spec) {
   if (ready) track('deploy_export_view', { platform: state.platform, mode: state.mode, targets: checkedTargets().length });
 }
 
+/* 用途＋尺寸；尺寸整塊不斷行（原本會斷成「（720」「× 720）」） */
+function fWhat(label, size) {
+  const d = el('div', 'f-what', label);
+  d.appendChild(el('span', 'f-size', `（${size}）`));
+  return d;
+}
+let keepDoneNote = false;   // 勾選變動會重繪清單，這時不要把剛出現的提示收掉
 function renderExport() {
   const spec = platformSpec();
   const list = $('fileList');
   list.innerHTML = '';
+  if (!keepDoneNote) $('doneNote').hidden = true;
+  keepDoneNote = false;
 
   if (spec.export_targets) { renderTargetExport(spec); return; }
 
@@ -2010,12 +2107,9 @@ function renderExport() {
     const a = state.assets[slotId];
     const fname = fillTemplate(s.naming.template, s.naming.fallback_name, state.name) + '.' + s.output.extension;
     const li = el('li');
-    const left = el('div');
+    const left = el('div', 'f-txt');
+    left.appendChild(fWhat(s.display_name, `${s.output.width} × ${s.output.height}`));
     left.appendChild(el('div', 'fn', fname));
-    const c = a ? cropRect(a, s) : null;
-    left.appendChild(el('div', 'fm',
-      `${s.output.width} × ${s.output.height}　規格版本 ${s.version}` +
-      (c ? `　有效像素 ${Math.round(c.sw * a.srcRatio)}px` : '')));
     li.appendChild(left);
     if (a) {
       const b = el('button', 'btn btn-ghost sm', '下載');
@@ -2027,16 +2121,17 @@ function renderExport() {
       });
       li.appendChild(b);
     } else {
-      li.appendChild(el('span', 'fm', '未上傳'));
+      li.appendChild(el('span', 'fm', '還沒放照片'));
     }
     list.appendChild(li);
   });
 
   const pname = fillTemplate(spec.export.preview_naming.template, spec.export.preview_naming.fallback_name, state.name) + '.jpg';
   const li = el('li');
-  const left = el('div');
+  const left = el('div', 'f-txt');
+  left.appendChild(el('div', 'f-what', '效果預覽圖'));
+  left.appendChild(el('div', 'fm', '照片放進平台版面的模擬圖，方便自己留底或傳給別人確認'));
   left.appendChild(el('div', 'fn', pname));
-  left.appendChild(el('div', 'fm', '效果預覽圖（版位模擬）'));
   li.appendChild(left);
   const pb = el('button', 'btn btn-ghost sm', '下載');
   pb.disabled = !allSlotsReady();
@@ -2076,6 +2171,7 @@ $('btnDlAll').addEventListener('click', async (e) => {
     fillTemplate(spec.export.preview_naming.template, spec.export.preview_naming.fallback_name, state.name) + '.jpg');
   b.disabled = false; b.textContent = '分別下載各張圖片';
   track('deploy_download', { platform: state.platform, kind: 'all' });
+  showDoneNote();
 });
 
 $('btnDlZip').addEventListener('click', async (e) => {
@@ -2109,11 +2205,20 @@ $('btnDlZip').addEventListener('click', async (e) => {
     saveBlob(buildZip(entries),
       fillTemplate(spec.export.zip_naming.template, spec.export.zip_naming.fallback_name, state.name) + '.zip');
     track('deploy_download', { platform: state.platform, kind: 'zip', mode: state.mode });
+    showDoneNote();
   } catch (err) {
     alert('打包失敗，請改用「分別下載各張圖片」逐檔取得。');
   }
   b.disabled = false; b.textContent = '下載完整部署包 ZIP';
 });
+
+/* 下載完給一句「接下來做什麼」，原本按完沒有任何回應 */
+function showDoneNote() {
+  const n = $('doneNote');
+  n.hidden = false;
+  n.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+$('btnOtherPlat').addEventListener('click', () => { state.mode = null; renderPicker(); go('pick'); });
 
 /* ================= §11 啟動 ================= */
 /* 頂列中央＝模擬器首頁。是真的連結（可另開分頁），但同頁點擊改走內部回首頁，
@@ -2128,12 +2233,17 @@ $('toolHome').addEventListener('click', (e) => {
 const liveMQ = window.matchMedia('(max-width: 1080px)');
 function placeLiveWrap() {
   const lw = $('liveWrap');
+  const acts = $('pnlActions');
   if (liveMQ.matches) {
     $('controls').after(lw);
     lw.classList.add('inline');
+    lw.after(acts);
+    acts.classList.add('inline');
   } else {
     document.querySelector('.crop-panel').prepend(lw);
     lw.classList.remove('inline');
+    lw.after(acts);
+    acts.classList.remove('inline');
   }
   // 跨過斷點時重建成品預覽（顯示尺寸隨版型縮放）
   if (state.screen === 'crop' && state.queue.length) {

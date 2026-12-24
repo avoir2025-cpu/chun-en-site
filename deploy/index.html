@@ -6,26 +6,26 @@
   <title>影像部署模擬器｜CHUN.EN Visual OS</title>
   <meta name="robots" content="noindex, nofollow" />
   <meta name="description" content="在正式部署之前，先確認這張影像進入真實商務場景後，是否仍然準確傳達你的角色與專業。" />
-  <meta name="theme-color" content="#14100B" />
+  <meta name="theme-color" content="#121212" />
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Cormorant+Garamond:wght@400;500&family=Noto+Serif+TC:wght@300;400;600&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="app.css?v=202608051620" />
+  <link rel="stylesheet" href="app.css?v=202612241500" />
 </head>
 <body>
 
 <header class="topbar">
   <a class="topbar-brand" href="/">CHUN.EN</a>
-  <a class="topbar-title" href="/deploy/" id="toolHome" title="回到模擬器首頁（已上傳的照片會保留）">
+  <a class="topbar-title" href="/deploy/" id="toolHome" title="回到模擬器首頁（已放上的照片會保留）">
     <span class="en">Visual OS｜Deploy</span>
     <span class="tc">定格・影像部署模擬器</span>
   </a>
 </header>
 
 <!-- ===== 步驟指示 ===== -->
-<nav class="stepper" id="stepper" hidden>
+<nav class="stepper" id="stepper" aria-label="步驟" hidden>
   <button class="step" data-goto="pick"><i>1</i><span>平台與版位</span></button>
   <button class="step" data-goto="crop"><i>2</i><span>調整照片</span></button>
   <button class="step" data-goto="stage"><i>3</i><span>檢視效果</span></button>
@@ -38,23 +38,28 @@
   <section class="screen" id="screen-pick">
     <div class="wrap">
       <p class="eyebrow">C.photos<span class="sep">·</span>Deploy</p>
-      <h1>在正式部署之前，<em>先看它上線的樣子</em></h1>
-      <p class="lede">拍攝完成不是影像服務的終點；被正確使用，才是影像價值真正開始的地方。這裡不是裁圖工具，是部署判斷：確認照片進入真實商務場景後，是否仍然準確傳達你的角色與專業。</p>
+      <h1><span class="nb">在正式部署之前，</span><em class="nb">先看它上線的樣子</em></h1>
+      <p class="lede">選好平台和版位、放上照片，就能先預覽照片在 LinkedIn、LINE <span class="nb">這些平台上的樣子，</span><span class="nb">確認後再下載裁好的檔案。</span></p>
+      <p class="lede brand">拍攝完成不是影像服務的終點；被正確使用，才是影像價值真正開始的地方。<span class="nb">這裡不是裁圖工具，</span>是部署判斷：確認照片進入<span class="nb">真實商務場景後，</span>是否仍然準確傳達你的角色與專業。</p>
 
       <div class="privacy-note">
-        <span class="dot"></span>
-        照片將在您的裝置中完成處理，不會上傳或保留。關閉頁面即清除。
+        <span class="dot" aria-hidden="true"></span>
+        <span>照片只在這台裝置上處理，<span class="nb">不會上傳，</span><span class="nb">關掉頁面就清除。</span></span>
       </div>
 
-      <h2 class="sect-h">選擇平台</h2>
+      <h2 class="sect-h">要用在哪個平台？</h2>
       <div class="platform-row" id="platformRow"><!-- JS 由 specs/index.json 產生 --></div>
+      <p class="plat-tagline" id="platTagline"></p>
 
-      <h2 class="sect-h">選擇版位</h2>
+      <h2 class="sect-h">要放在哪個版位？</h2>
+      <p class="sect-sub">版位就是照片在平台上的位置，例如頭像、橫幅。每個版位的比例、<span class="nb">會被擋住的地方</span><span class="nb">不太一樣。</span></p>
       <div class="mode-grid" id="modeGrid"><!-- JS 由平台規格 modes 產生 --></div>
 
-      <div class="slot-cards" id="slotCards"><!-- JS 由平台規格 slots 產生版位卡 --></div>
-
-      <p class="spec-stamp" id="specStamp"></p>
+      <details class="spec-all">
+        <summary>看各版位的完整規格</summary>
+        <div class="slot-cards" id="slotCards"><!-- JS 由平台規格 slots 產生版位卡 --></div>
+        <p class="spec-stamp" id="specStamp"></p>
+      </details>
     </div>
   </section>
 
@@ -69,19 +74,21 @@
           <div class="slot-tabs" id="slotTabs"></div>
         </div>
 
+        <p class="reuse-note" id="reuseNote" hidden>已沿用剛才選的照片。<button type="button" class="link-btn" id="btnReuseReplace">換一張</button></p>
+
         <div class="canvas-shell" id="canvasShell">
-          <div class="canvas-frame" id="canvasFrame">
+          <div class="canvas-frame" id="canvasFrame" role="group" aria-label="裁切位置" aria-describedby="cropHint">
             <!-- 影像層（裁切引擎接手處） -->
             <div class="canvas-image" id="canvasImage">
               <img id="sourceImg" alt="" hidden />
             </div>
             <!-- 疊層：由規格 guides 產生 -->
-            <svg class="canvas-guides" id="canvasGuides" preserveAspectRatio="none"></svg>
+            <svg class="canvas-guides" id="canvasGuides" preserveAspectRatio="none" aria-hidden="true"></svg>
             <!-- 未上傳時的投放區 -->
-            <div class="dropzone" id="dropzone">
+            <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="選擇照片">
               <div class="dz-inner">
-                <div class="dz-icon">＋</div>
-                <p class="dz-main">拖曳照片到這裡，或點擊選擇</p>
+                <div class="dz-icon" aria-hidden="true">＋</div>
+                <p class="dz-main"><span class="dz-desk">拖曳照片到這裡，或</span>點這裡選擇照片</p>
                 <p class="dz-sub">JPG／PNG／WebP／HEIC　單檔上限 80MB</p>
                 <p class="dz-hint">建議使用雲端交付的原始檔，畫質最完整。</p>
               </div>
@@ -93,17 +100,19 @@
         <div class="controls" id="controls" hidden>
           <div class="ctrl-zoom">
             <label for="zoom">縮放</label>
+            <button type="button" class="btn btn-ghost icon" id="btnZoomOut" aria-label="縮小">－</button>
             <input type="range" id="zoom" min="100" max="400" value="100" step="1" disabled />
+            <button type="button" class="btn btn-ghost icon" id="btnZoomIn" aria-label="放大">＋</button>
             <span class="zoom-val" id="zoomVal">100%</span>
           </div>
           <div class="ctrl-btns">
-            <button class="btn btn-ghost" id="btnReset" disabled>重設</button>
-            <button class="btn btn-ghost" id="btnReplace">更換照片</button>
+            <button class="btn btn-ghost" id="btnReset" disabled>重設裁切</button>
+            <button class="btn btn-ghost" id="btnReplace">換一張照片</button>
           </div>
         </div>
+        <p class="engine-todo" id="cropHint"><span class="hint-touch">拖曳照片調整位置，用雙指或「－」「＋」縮放，<span class="nb">尺寸檢查會跟著更新。</span></span><span class="hint-fine">拖曳照片調整位置，用滾輪或「－」「＋」縮放；點一下照片後，<span class="nb">也可以用方向鍵微調。</span>尺寸檢查會跟著更新。</span></p>
 
         <div class="guide-toggles" id="guideToggles"><!-- JS 由 guides 產生開關 --></div>
-        <p class="engine-todo">直接拖曳照片調整位置；滾輪或雙指縮放，也可拉下方滑桿。右側的有效像素會隨著調整即時重算。</p>
       </div>
 
       <!-- 右：判斷面板（成品預覽＋解析度檢查在桌面置頂；手機由 JS 移到裁切框正下方） -->
@@ -114,20 +123,21 @@
             <div class="mini-previews" id="miniPreviews"></div>
           </div>
           <div class="pnl-block">
-            <h3>解析度檢查</h3>
+            <h3>尺寸檢查</h3>
             <div class="res-rows">
               <div class="res-row"><span>原始圖片</span><b id="resSource">－</b></div>
-              <div class="res-row"><span>裁切後有效</span><b id="resEffective">－</b></div>
+              <div class="res-row"><span>裁切後實際尺寸</span><b id="resEffective">－</b></div>
               <div class="res-row"><span>輸出尺寸</span><b id="resOutput">－</b></div>
             </div>
-            <div class="status-chip" id="statusChip" data-tone="idle">尚未上傳照片</div>
-            <p class="status-msg" id="statusMsg">上傳後立即判斷這張照片是否撐得起這個版位。</p>
+            <div class="status-chip" id="statusChip" data-tone="idle">還沒放照片</div>
+            <p class="status-msg" id="statusMsg">放上照片後，馬上檢查尺寸夠不夠這個版位用。</p>
+            <p class="visually-hidden" id="srStatus" role="status"></p>
           </div>
         </div>
 
-        <!-- 操作放在說明之前，不必捲到底才找得到下一步 -->
-        <div class="pnl-actions">
-          <button class="btn btn-ghost" id="btnBackPick">返回版位</button>
+        <!-- 操作放在說明之前，不必捲到底才找得到下一步（手機由 JS 移到成品預覽正下方） -->
+        <div class="pnl-actions" id="pnlActions">
+          <button class="btn btn-ghost" id="btnBackPick">重選版位</button>
           <button class="btn btn-gold" id="btnToNext" disabled>下一步</button>
         </div>
 
@@ -155,19 +165,19 @@
     <div class="wrap">
       <div class="stage-head">
         <div>
-          <h2>實際效果預覽</h2>
+          <h2>檢視模擬效果</h2>
           <p class="lede sm" id="stageIntro">這是正式下載前的必要步驟。單看裁切框，看不出照片進入平台版面後的實際樣子。</p>
         </div>
-        <div class="stage-switch" id="stageSwitch" role="tablist">
-          <button class="sw on" data-view="desktop" role="tab">桌面</button>
-          <button class="sw" data-view="mobile" role="tab">手機</button>
+        <div class="stage-switch" id="stageSwitch" role="group" aria-label="檢視裝置">
+          <button type="button" class="sw" data-view="desktop" aria-pressed="false">桌面</button>
+          <button type="button" class="sw" data-view="mobile" aria-pressed="false">手機</button>
         </div>
       </div>
 
       <div class="stage-fields">
-        <label>姓名 <input type="text" id="fieldName" placeholder="選填，用於檔名與模擬顯示" maxlength="20" /></label>
-        <label>職稱 <input type="text" id="fieldHeadline" placeholder="職稱｜公司或個人品牌" maxlength="40" /></label>
-        <label class="chk" id="compareLabel"><input type="checkbox" id="chkCompare" /> A／B 比較</label>
+        <label for="fieldName" id="nameLabel"><span>姓名</span><input type="text" id="fieldName" placeholder="選填，會用在檔名與模擬畫面" maxlength="20" autocomplete="name" /></label>
+        <label for="fieldHeadline" id="headlineLabel"><span>職稱</span><input type="text" id="fieldHeadline" placeholder="例：職稱｜公司或個人品牌" maxlength="40" /></label>
+        <label class="chk" id="compareLabel"><input type="checkbox" id="chkCompare" /> 桌面版、手機版一起看</label>
       </div>
 
       <div class="stage-area" id="stageArea"><!-- JS 依 stage 參數繪製示意版面 --></div>
@@ -182,8 +192,8 @@
   <!-- ============ 畫面 4：下載 ============ -->
   <section class="screen" id="screen-export" hidden>
     <div class="wrap narrow">
-      <h2>下載</h2>
-      <p class="lede sm">檔名自動生成，不需手動命名。輸出時一併記錄規格版本。</p>
+      <h2>下載檔案</h2>
+      <p class="lede sm">檔名已經取好，<span class="nb">裁好的照片下載後，</span><span class="nb">直接換上對應平台就可以。</span></p>
 
       <ul class="file-list" id="fileList"></ul>
 
@@ -192,11 +202,16 @@
         <button class="btn btn-gold" id="btnDlZip" disabled>下載完整部署包 ZIP</button>
       </div>
 
-      <p class="engine-todo">「分別下載」會逐一存下上方清單裡的每張圖片；「完整部署包」是一個壓縮檔，除了同樣的圖片，另含效果預覽圖、使用說明與規格版本紀錄。全部輸出都在您的裝置上完成，不經過任何伺服器。</p>
+      <div class="done-note" id="doneNote" role="status" hidden>
+        <p><b>已開始下載。</b>下載完成後，<span class="nb">到平台換上新照片。</span><span class="nb">只要不關掉這個頁面，</span><span class="nb">也可以回去處理其他平台，</span><span class="nb">照片會保留。</span></p>
+        <button type="button" class="btn btn-ghost" id="btnOtherPlat">處理其他平台</button>
+      </div>
+
+      <p class="engine-todo">「分別下載」會逐一存下上方清單裡的每張圖片；「完整部署包」是一個壓縮檔，除了同樣的圖片，另含效果預覽圖、使用說明與規格版本紀錄。所有檔案都在你的裝置上產生，不會傳到任何地方。</p>
 
       <div class="next-steps">
-        <h3>下一步應用</h3>
-        <p>各平台的版位規格會隨介面改版調整，本工具也會跟著更新。若需要由顧問協助選片與配置，可回到會員中心提出。</p>
+        <h3>需要顧問協助</h3>
+        <p>想請顧問幫你挑照片，或確認照片放在各版位合不合適，可以<span class="nb">回到會員中心提出。</span></p>
       </div>
     </div>
   </section>
@@ -211,6 +226,6 @@
 <input type="file" id="filePicker" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif" hidden />
 
 <script src="/consent.js?v=202612161100" defer></script>
-<script src="app.js?v=202608051620" defer></script>
+<script src="app.js?v=202612241500" defer></script>
 </body>
 </html>
