@@ -133,7 +133,7 @@ h1 em { font-style: normal; color: var(--gold-light); }
 h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 300; line-height: 1.4; }
 h3 { font-size: 0.95rem; font-weight: 500; letter-spacing: 0.06em; color: var(--paper-dim); }
 .lede { max-width: 40em; color: var(--paper); font-size: 1.1rem; margin-top: 1.2rem; }
-.lede.brand { color: var(--muted); font-size: 1rem; margin-top: 0.8rem; }
+/* 品牌句 .lede.brand 已於 12/24 依使用者決定（2B）刪除 */
 .lede.sm { font-size: 1rem; margin-top: 0.5rem; color: var(--paper-dim); }
 .sect-h {
   font-family: var(--sans-tc);
