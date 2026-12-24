@@ -1396,6 +1396,7 @@ function mockGbpCard(cfg) {
 function renderStageActions() {
   const box = $('stageActions');
   box.innerHTML = '';
+  $('stageNext').innerHTML = '';   // 手機上一輪的主按鈕在這裡，不清會出現兩顆
   state.queue.forEach((slotId, i) => {
     const s = slotSpec(slotId);
     const b = el('button', 'btn btn-ghost', `返回編輯${s.display_name}`);
@@ -1405,7 +1406,18 @@ function renderStageActions() {
   const next = el('button', 'btn btn-gold', '確認，前往下載');
   next.addEventListener('click', () => go('export'));
   box.appendChild(next);
+  placeStageNext();
 }
+
+/* 手機三顆按鈕全黏在底部會吃掉近 1/6 屏，只把主要動作固定在底部 */
+const stageMQ = window.matchMedia('(max-width: 1080px)');   // 與裁切頁按鈕列同一個斷點
+function placeStageNext() {
+  const next = document.querySelector('#stageActions .btn-gold, #stageNext .btn-gold');
+  if (!next) return;
+  (stageMQ.matches ? $('stageNext') : $('stageActions')).appendChild(next);
+  $('stageNext').hidden = !stageMQ.matches;
+}
+stageMQ.addEventListener('change', placeStageNext);
 
 /* ================= §9 輸出引擎 ================= */
 function exportSlotBlob(slotId) {
@@ -2239,7 +2251,8 @@ $('toolHome').addEventListener('click', (e) => {
   go('pick');
 });
 
-/* 成品預覽＋解析度檢查：桌面放右欄頂端，手機移到裁切框正下方（同一畫面內看得到） */
+/* 成品預覽＋解析度檢查：桌面放右欄頂端，手機移到裁切框正下方（同一畫面內看得到）；
+   按鈕列在手機固定在螢幕底部 */
 const liveMQ = window.matchMedia('(max-width: 1080px)');
 function placeLiveWrap() {
   const lw = $('liveWrap');
@@ -2247,7 +2260,8 @@ function placeLiveWrap() {
   if (liveMQ.matches) {
     $('controls').after(lw);
     lw.classList.add('inline');
-    lw.after(acts);
+    // 放到整個裁切版面的最後、用 sticky 黏在螢幕底部：調整照片時「下一步」一直看得到
+    document.querySelector('.crop-layout').append(acts);
     acts.classList.add('inline');
   } else {
     document.querySelector('.crop-panel').prepend(lw);

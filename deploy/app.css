@@ -644,6 +644,28 @@ h3 { font-size: 0.95rem; font-weight: 500; letter-spacing: 0.06em; color: var(--
   .crop-panel { position: static; }
   /* 成品預覽與按鈕移走後，面板第一塊就是說明，不留上方空白 */
   .crop-panel > .pnl-acc:first-child { margin-top: 0; border-top: 0; }
+  /* 「重選版位／下一步」固定在螢幕底部（12/24 使用者決定）：調整完不必往下捲找按鈕。
+     sticky 而不是 fixed：它是裁切版面的最後一格，離開裁切頁就跟著消失，也不會蓋住頁尾。
+     兩層陰影把底色往左右延伸到滿版，第二層多出上緣 1px 當分隔線。 */
+  .pnl-actions.inline {
+    position: sticky; bottom: 0; z-index: 20;
+    margin-top: 1rem; padding: 0.7rem 0 max(0.7rem, env(safe-area-inset-bottom, 0px));
+    border-top: 0;
+    background: var(--ink);
+    box-shadow: 0 0 0 100vmax var(--ink), 0 -1px 0 100vmax var(--hairline);
+    clip-path: inset(-1px -100vmax 0);
+  }
+  /* 檢視效果頁：只把「確認，前往下載」固定在底部，返回鍵留在原位 */
+  .stage-next {
+    position: sticky; bottom: 0; z-index: 20;
+    margin-top: 1rem; padding: 0.7rem 0 max(0.7rem, env(safe-area-inset-bottom, 0px));
+    background: var(--ink);
+    box-shadow: 0 0 0 100vmax var(--ink), 0 -1px 0 100vmax var(--hairline);
+    clip-path: inset(-1px -100vmax 0);
+  }
+  .stage-next .btn { display: block; width: 100%; max-width: 480px; margin: 0 auto; }
+  /* 按 Tab 移到的元素不要被底部按鈕列蓋住（WCAG 2.4.11） */
+  html { scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px)); }
 }
 @media (max-width: 640px) {
   :root { --frame-cap: 42vh; }   /* 手機裁切框縮小，讓成品預覽跟裁切同一屏看得到 */
@@ -691,6 +713,7 @@ h3 { font-size: 0.95rem; font-weight: 500; letter-spacing: 0.06em; color: var(--
   .live-wrap.inline .status-chip { margin-top: 0; }
   .live-wrap.inline .status-msg { margin-top: 0.35rem; font-size: 0.95rem; }
   .live-wrap.inline .mini-previews { margin-top: 0; }
+  .stage-actions { margin-top: 1.6rem; }
 }
 /* 觸控：按得到的東西至少 44px */
 @media (pointer: coarse) {
