@@ -1,7 +1,7 @@
 /* ============================================================
    CHUN.EN Visual OS｜Deploy — 影像部署模擬器
    2026-12 改版：米白淺色（使用者 12/24 選定，取代配色 B 黑底）。
-   頁面米白、卡片純白；看照片的裁切框維持深色（--well），判斷膚色不受亮底干擾。
+   頁面米白、卡片純白；裁切框外圍用略深的米灰（--well）把照片框出來，不再用黑底。
    金色加深成古銅金，淺底上的字才看得清楚；只留給「選中」與主要動作。
    字體分工：標題襯線、介面與數字無襯線（數字用等寬，讀數跳動時不抖）。
    ============================================================ */
@@ -12,7 +12,7 @@
   --ink-soft: #E9E5DC;        /* 模擬畫面的佔位底 */
   --ink-lift: #FFFFFF;        /* 卡片 */
   --surface-2: #ECE8E0;
-  --well: #1D1D1D;            /* 看照片的底（裁切框）：維持深色 */
+  --well: #E3DED4;            /* 裁切框外圍：比頁面略深的米灰 */
   --on-gold: #FFFFFF;
   --paper: #1D1C1A;
   --paper-dim: #46433E;
@@ -255,7 +255,8 @@ h3 { font-size: 0.95rem; font-weight: 500; letter-spacing: 0.06em; color: var(--
   color: var(--gold-light); text-decoration: underline; text-underline-offset: 3px;
 }
 .canvas-frame {
-  position: relative; width: 100%; margin: 0 auto; background: #000; overflow: hidden;
+  position: relative; width: 100%; margin: 0 auto; background: var(--ink-soft); overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.10);
   touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none;
 }
 .canvas-frame.grabbing { cursor: grabbing; }
@@ -264,7 +265,7 @@ h3 { font-size: 0.95rem; font-weight: 500; letter-spacing: 0.06em; color: var(--
 .canvas-image img { position: absolute; max-width: none; -webkit-user-drag: none; }
 .canvas-guides { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
-.dropzone { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; background: var(--surface-2); border: 1px dashed var(--line-strong); }
+.dropzone { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; background: var(--ink-lift); border: 1px dashed var(--line-strong); }
 .dropzone.drag { background: rgba(205,178,131,0.16); }
 .dz-inner { text-align: center; padding: 1.5rem; }
 .dz-icon { font-size: 2rem; color: var(--gold); font-weight: 300; line-height: 1; margin-bottom: 0.9rem; }
@@ -341,7 +342,7 @@ h3 { font-size: 0.95rem; font-weight: 500; letter-spacing: 0.06em; color: var(--
 
 .mini-previews { display: flex; align-items: flex-end; gap: 1rem; margin-top: 0.9rem; flex-wrap: wrap; }
 .mini { text-align: center; }
-.mini .box { display: block; background: #000; border: 1px solid var(--hairline); }
+.mini .box { display: block; background: var(--ink-soft); border: 1px solid var(--hairline); }
 .mini .box.circle { border-radius: 50%; }
 .mini .cap { font-size: 0.85rem; color: var(--muted); margin-top: 0.35rem; font-variant-numeric: tabular-nums; }
 

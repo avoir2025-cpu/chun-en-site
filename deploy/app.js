@@ -250,19 +250,19 @@ function diagramFor(s) {
   const sk = Math.max(2, W / 220);
   const fs = Math.round(Math.max(Math.min(W, H) * 0.055, W * 0.032));
   const dash = `${(sk * 5).toFixed(0)} ${(sk * 4).toFixed(0)}`;
-  svg.appendChild(svgEl('rect', { x: 0, y: 0, width: W, height: H, fill: '#0A0A0A', stroke: 'rgba(245,241,232,0.16)', 'stroke-width': sk * 0.8 }));
+  svg.appendChild(svgEl('rect', { x: 0, y: 0, width: W, height: H, fill: '#E9E5DC', stroke: 'rgba(0,0,0,0.14)', 'stroke-width': sk * 0.8 }));
 
   // 沒有圓形遮罩、也沒有遮擋區的版位（履歷照）：直接畫 guides 裡的安全範圍
   if (s.display_shape !== 'circle' && !s.avatar_overlap && !s.mobile_crop) {
     s.guides.filter((g) => g.default_on !== false).forEach((g) => {
-      const col = g.tone === 'warn' ? '#C9A96E' : '#7FA37A';
+      const col = g.tone === 'warn' ? '#93702C' : '#4F7D4A';
       if (g.kind === 'circle') {
         svg.appendChild(svgEl('circle', { cx: g.geometry.cx, cy: g.geometry.cy, r: g.geometry.r, fill: 'none', stroke: col, 'stroke-width': sk * 0.8, 'stroke-dasharray': dash }));
       } else if (g.kind === 'rect') {
         svg.appendChild(svgEl('rect', { x: g.geometry.x, y: g.geometry.y, width: g.geometry.width, height: g.geometry.height, fill: 'rgba(127,163,122,0.14)', stroke: col, 'stroke-width': sk * 0.8, 'stroke-dasharray': dash }));
       }
     });
-    svg.appendChild(svgText(W / 2, H / 2 + fs * 0.35, '安全範圍', fs, '#A8C3A3'));
+    svg.appendChild(svgText(W / 2, H / 2 + fs * 0.35, '安全範圍', fs, '#3F6A3B'));
     return svg;
   }
 
@@ -273,26 +273,26 @@ function diagramFor(s) {
         d: `M0,0 H${W} V${H} H0 Z M${g.geometry.cx},${g.geometry.cy - g.geometry.r} a${g.geometry.r},${g.geometry.r} 0 1,0 0.01,0 Z`,
         fill: 'rgba(180,101,90,0.28)', 'fill-rule': 'evenodd'
       }));
-      svg.appendChild(svgEl('circle', { cx: g.geometry.cx, cy: g.geometry.cy, r: g.geometry.r, fill: 'none', stroke: '#CDB283', 'stroke-width': sk }));
+      svg.appendChild(svgEl('circle', { cx: g.geometry.cx, cy: g.geometry.cy, r: g.geometry.r, fill: 'none', stroke: '#8A6A33', 'stroke-width': sk }));
     }
     const sub = s.guides.find((x) => x.id === 'subject_zone');
-    if (sub) svg.appendChild(svgEl('circle', { cx: sub.geometry.cx, cy: sub.geometry.cy, r: sub.geometry.r, fill: 'none', stroke: '#7FA37A', 'stroke-width': sk * 0.8, 'stroke-dasharray': dash }));
+    if (sub) svg.appendChild(svgEl('circle', { cx: sub.geometry.cx, cy: sub.geometry.cy, r: sub.geometry.r, fill: 'none', stroke: '#4F7D4A', 'stroke-width': sk * 0.8, 'stroke-dasharray': dash }));
   } else {
     if (s.mobile_crop) {
       const m = s.mobile_crop;
-      svg.appendChild(svgEl('rect', { x: 0, y: 0, width: m.x, height: H, fill: 'rgba(10,10,10,0.72)' }));
-      svg.appendChild(svgEl('rect', { x: m.x + m.width, y: 0, width: W - m.x - m.width, height: H, fill: 'rgba(10,10,10,0.72)' }));
-      svg.appendChild(svgEl('rect', { x: m.x, y: 1, width: m.width, height: H - 2, fill: 'none', stroke: '#C9A96E', 'stroke-width': sk * 0.8, 'stroke-dasharray': dash }));
+      svg.appendChild(svgEl('rect', { x: 0, y: 0, width: m.x, height: H, fill: 'rgba(29,28,26,0.16)' }));
+      svg.appendChild(svgEl('rect', { x: m.x + m.width, y: 0, width: W - m.x - m.width, height: H, fill: 'rgba(29,28,26,0.16)' }));
+      svg.appendChild(svgEl('rect', { x: m.x, y: 1, width: m.width, height: H - 2, fill: 'none', stroke: '#93702C', 'stroke-width': sk * 0.8, 'stroke-dasharray': dash }));
     }
     if (s.avatar_overlap) {
       const a = s.avatar_overlap;
-      svg.appendChild(svgEl('rect', { x: a.x, y: a.y, width: a.width, height: a.height, fill: 'rgba(180,101,90,0.3)', stroke: '#B4655A', 'stroke-width': sk * 0.8 }));
-      svg.appendChild(svgText(a.x + a.width / 2, a.y + a.height / 2 + fs * 0.35, '頭像遮擋', fs, '#E0A79C'));
+      svg.appendChild(svgEl('rect', { x: a.x, y: a.y, width: a.width, height: a.height, fill: 'rgba(180,101,90,0.3)', stroke: '#A44A3E', 'stroke-width': sk * 0.8 }));
+      svg.appendChild(svgText(a.x + a.width / 2, a.y + a.height / 2 + fs * 0.35, '頭像遮擋', fs, '#8E3B30'));
     }
     if (s.safe_zone && s.safe_zone.shape === 'rect') {
       const z = s.safe_zone;
-      svg.appendChild(svgEl('rect', { x: z.x, y: z.y, width: z.width, height: z.height, fill: 'rgba(127,163,122,0.16)', stroke: '#7FA37A', 'stroke-width': sk * 0.8, 'stroke-dasharray': dash }));
-      svg.appendChild(svgText(z.x + z.width / 2, z.y + z.height / 2 + fs * 0.35, '安全區', fs, '#A8C3A3'));
+      svg.appendChild(svgEl('rect', { x: z.x, y: z.y, width: z.width, height: z.height, fill: 'rgba(127,163,122,0.16)', stroke: '#4F7D4A', 'stroke-width': sk * 0.8, 'stroke-dasharray': dash }));
+      svg.appendChild(svgText(z.x + z.width / 2, z.y + z.height / 2 + fs * 0.35, '安全區', fs, '#3F6A3B'));
     }
   }
   return svg;
@@ -605,9 +605,9 @@ function renderGuides(s) {
     if (g.kind === 'circle_mask') {
       svg.appendChild(svgEl('path', {
         d: `M0,0 H${W} V${H} H0 Z M${geo.cx},${geo.cy - geo.r} a${geo.r},${geo.r} 0 1,0 0.01,0 Z`,
-        fill: 'rgba(10,10,10,0.66)', 'fill-rule': 'evenodd'
+        fill: 'rgba(244,241,235,0.78)', 'fill-rule': 'evenodd'
       }));
-      svg.appendChild(svgEl('circle', { cx: geo.cx, cy: geo.cy, r: geo.r, fill: 'none', stroke: '#CDB283', 'stroke-width': sk * 1.1 }));
+      svg.appendChild(svgEl('circle', { cx: geo.cx, cy: geo.cy, r: geo.r, fill: 'none', stroke: '#8A6A33', 'stroke-width': sk * 1.1 }));
     } else if (g.kind === 'circle') {
       svg.appendChild(svgEl('circle', { cx: geo.cx, cy: geo.cy, r: geo.r, fill: 'none', stroke: col, 'stroke-width': sk, 'stroke-dasharray': dash }));
     } else if (g.kind === 'rect') {
@@ -619,10 +619,10 @@ function renderGuides(s) {
       }));
       svg.appendChild(svgText(geo.x + geo.width / 2, geo.y + geo.height / 2 + fs * 0.35, g.label, fs, col));
     } else if (g.kind === 'outside_rect') {
-      svg.appendChild(svgEl('rect', { x: 0, y: 0, width: geo.x, height: H, fill: 'rgba(10,10,10,0.72)' }));
-      svg.appendChild(svgEl('rect', { x: geo.x + geo.width, y: 0, width: W - geo.x - geo.width, height: H, fill: 'rgba(10,10,10,0.72)' }));
+      svg.appendChild(svgEl('rect', { x: 0, y: 0, width: geo.x, height: H, fill: 'rgba(244,241,235,0.8)' }));
+      svg.appendChild(svgEl('rect', { x: geo.x + geo.width, y: 0, width: W - geo.x - geo.width, height: H, fill: 'rgba(244,241,235,0.8)' }));
       svg.appendChild(svgEl('rect', { x: geo.x + 1, y: 1, width: geo.width - 2, height: H - 2, fill: 'none', stroke: col, 'stroke-width': sk * 0.85, 'stroke-dasharray': dash }));
-      svg.appendChild(svgText(geo.x / 2, H / 2, '手機裁掉', Math.round(fs * 0.8), col));
+      svg.appendChild(svgText(geo.x / 2, H / 2, '手機裁掉', Math.round(fs * 0.8), '#93702C'));
     } else if (g.kind === 'crosshair') {
       svg.appendChild(svgEl('line', { x1: geo.cx, y1: 0, x2: geo.cx, y2: H, stroke: col, 'stroke-width': sk * 0.55, 'stroke-dasharray': dash }));
       svg.appendChild(svgEl('line', { x1: 0, y1: geo.cy, x2: W, y2: geo.cy, stroke: col, 'stroke-width': sk * 0.55, 'stroke-dasharray': dash }));
@@ -773,8 +773,6 @@ function drawMiniPreviews(s, asset) {
   miniCanvases.forEach((cv) => {
     const ctx = cv.getContext('2d');
     ctx.clearRect(0, 0, cv.width, cv.height);
-    ctx.fillStyle = '#0A0A0A';
-    ctx.fillRect(0, 0, cv.width, cv.height);
     if (!asset) return;
     const c = cropRect(asset, s);
     ctx.drawImage(asset.img, c.sx, c.sy, c.sw, c.sh, 0, 0, cv.width, cv.height);
@@ -1439,7 +1437,7 @@ async function exportLineProfileBlob(cfg) {
   const cv = document.createElement('canvas');
   cv.width = W; cv.height = H;
   const ctx = cv.getContext('2d');
-  ctx.fillStyle = '#1B1B1B';
+  ctx.fillStyle = '#F4F1EB';
   ctx.fillRect(0, 0, W, H);
 
   try { await document.fonts.ready; } catch (e) { /* 字型未就緒不影響輸出 */ }
@@ -1450,7 +1448,7 @@ async function exportLineProfileBlob(cfg) {
     if (state.assets.background) {
       ctx.drawImage(renderCropCanvas('background', phoneW, phoneH), x, pad);
     } else {
-      ctx.fillStyle = '#0A0A0A';
+      ctx.fillStyle = '#E9E5DC';
       ctx.fillRect(x, pad, phoneW, phoneH);
     }
     // 頭像＋姓名疊中央帶（位置與大小同 guide 座標）
@@ -1462,7 +1460,7 @@ async function exportLineProfileBlob(cfg) {
     ctx.beginPath(); ctx.arc(cx, cy, r + 5, 0, Math.PI * 2); ctx.fillStyle = 'rgba(10,10,10,0.55)'; ctx.fill();
     ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.clip();
     if (state.assets.avatar) ctx.drawImage(renderCropCanvas('avatar', r * 2, r * 2), cx - r, cy - r);
-    else { ctx.fillStyle = '#232323'; ctx.fillRect(cx - r, cy - r, r * 2, r * 2); }
+    else { ctx.fillStyle = '#E9E5DC'; ctx.fillRect(cx - r, cy - r, r * 2, r * 2); }
     ctx.restore();
     ctx.textAlign = 'center';
     ctx.fillStyle = '#F5F1E8';
@@ -1479,33 +1477,31 @@ async function exportLineProfileBlob(cfg) {
 
   if (hasVoom) {
     const top = pad + 60;
-    ctx.fillStyle = '#232323';
+    ctx.fillStyle = '#FFFFFF';
     ctx.fillRect(x, top, voomW, voomW + 150);
     // header
     const ar = 26, acx = x + 24 + ar, acy = top + 24 + ar;
     ctx.save();
     ctx.beginPath(); ctx.arc(acx, acy, ar, 0, Math.PI * 2); ctx.clip();
     if (state.assets.avatar) ctx.drawImage(renderCropCanvas('avatar', ar * 2, ar * 2), acx - ar, acy - ar);
-    else { ctx.fillStyle = '#0A0A0A'; ctx.fillRect(acx - ar, acy - ar, ar * 2, ar * 2); }
+    else { ctx.fillStyle = '#E9E5DC'; ctx.fillRect(acx - ar, acy - ar, ar * 2, ar * 2); }
     ctx.restore();
-    ctx.fillStyle = '#F5F1E8';
+    ctx.fillStyle = '#1D1C1A';
     ctx.font = '400 24px "Noto Sans TC", sans-serif';
     ctx.fillText(state.name.trim() || cfg.placeholder.name, x + 24 + ar * 2 + 16, acy - 2);
-    ctx.fillStyle = '#9E9A92';
+    ctx.fillStyle = '#6F6B64';
     ctx.font = '400 18px "Noto Sans TC", sans-serif';
     ctx.fillText('剛剛', x + 24 + ar * 2 + 16, acy + 24);
     // image
     const iy = top + 24 + ar * 2 + 20;
     if (state.assets.voom) ctx.drawImage(renderCropCanvas('voom', voomW - 48, voomW - 48), x + 24, iy);
-    else { ctx.fillStyle = '#0A0A0A'; ctx.fillRect(x + 24, iy, voomW - 48, voomW - 48); }
-    ctx.fillStyle = '#9E9A92';
+    else { ctx.fillStyle = '#E9E5DC'; ctx.fillRect(x + 24, iy, voomW - 48, voomW - 48); }
+    ctx.fillStyle = '#6F6B64';
     ctx.font = '400 20px "Noto Sans TC", sans-serif';
     ctx.fillText('♡ 123　💬 8　↗ 分享', x + 24, iy + voomW - 48 + 42);
   }
 
-  ctx.fillStyle = '#9E9A92';
-  ctx.font = '400 18px "Noto Sans TC", sans-serif';
-  ctx.fillText(cfg.disclaimer, pad, H - 24);
+  stageFooter(ctx, cfg, pad, W, H);
 
   return new Promise((res) => cv.toBlob(res, 'image/jpeg', 0.92));
 }
@@ -1517,16 +1513,16 @@ async function exportAvatarMatrixBlob(cfg) {
   const cv = document.createElement('canvas');
   cv.width = W; cv.height = H;
   const ctx = cv.getContext('2d');
-  ctx.fillStyle = '#1B1B1B';
+  ctx.fillStyle = '#F4F1EB';
   ctx.fillRect(0, 0, W, H);
 
   try { await document.fonts.ready; } catch (e) { /* 字型未就緒不影響輸出 */ }
 
   ctx.textBaseline = 'alphabetic';
-  ctx.fillStyle = '#F5F1E8';
+  ctx.fillStyle = '#1D1C1A';
   ctx.font = '400 40px "Noto Serif TC", serif';
   ctx.fillText(state.name.trim() || cfg.placeholder.name, pad, 88);
-  ctx.fillStyle = '#CDB283';
+  ctx.fillStyle = '#8A6A33';
   ctx.font = '400 22px "Noto Sans TC", sans-serif';
   ctx.fillText('商務頭像組｜各平台常見顯示尺寸', pad, 126);
 
@@ -1543,17 +1539,17 @@ async function exportAvatarMatrixBlob(cfg) {
       ctx.drawImage(ac, cx - r, cy - r, r * 2, r * 2);
       ctx.restore();
     }
-    ctx.fillStyle = '#CBC8C1';
+    ctx.fillStyle = '#46433E';
     ctx.font = '400 19px "Noto Sans TC", sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText(t.label.length > 10 ? t.label.slice(0, 9) + '…' : t.label, cx, 340);
-    ctx.fillStyle = '#9E9A92';
+    ctx.fillStyle = '#6F6B64';
     ctx.font = '400 16px "Noto Sans TC", sans-serif';
     ctx.fillText(t.display_note, cx, 368);
     ctx.textAlign = 'left';
   });
 
-  ctx.fillStyle = '#9E9A92';
+  ctx.fillStyle = '#6F6B64';
   ctx.font = '400 18px "Noto Sans TC", sans-serif';
   ctx.fillText(cfg.disclaimer, pad, H - 26);
 
@@ -1566,7 +1562,7 @@ function drawCropped(ctx, slotId, crop, dx, dy, dw) {
   const s = slotSpec(slotId);
   const dh = Math.round(dw * crop.height / crop.width);
   if (!state.assets[slotId]) {
-    ctx.fillStyle = '#0A0A0A';
+    ctx.fillStyle = '#E9E5DC';
     ctx.fillRect(dx, dy, dw, dh);
     return dh;
   }
@@ -1578,23 +1574,29 @@ function drawCropped(ctx, slotId, crop, dx, dy, dw) {
 function stageHeader(ctx, cfg, pad, title) {
   ctx.textBaseline = 'alphabetic';
   ctx.textAlign = 'left';
-  ctx.fillStyle = '#F5F1E8';
+  ctx.fillStyle = '#1D1C1A';
   ctx.font = '400 40px "Noto Serif TC", serif';
   ctx.fillText(state.name.trim() || cfg.placeholder.name, pad, 88);
-  ctx.fillStyle = '#CDB283';
+  ctx.fillStyle = '#8A6A33';
   ctx.font = '400 22px "Noto Sans TC", sans-serif';
   ctx.fillText(title, pad, 126);
 }
 
 function stageFooter(ctx, cfg, pad, W, H) {
-  ctx.fillStyle = '#9E9A92';
+  ctx.fillStyle = '#6F6B64';
   ctx.font = '400 18px "Noto Sans TC", sans-serif';
   ctx.textAlign = 'left';
+  // 放不下就折成兩行（往上長），不截斷：免責說明要完整
   const max = W - pad * 2;
-  let line = cfg.disclaimer;
-  while (line.length > 4 && ctx.measureText(line).width > max) line = line.slice(0, -2);
-  if (line !== cfg.disclaimer) line = line.slice(0, -1) + '…';
-  ctx.fillText(line, pad, H - 26);
+  const text = cfg.disclaimer;
+  let cut = text.length;
+  while (cut > 1 && ctx.measureText(text.slice(0, cut)).width > max) cut--;
+  if (cut < text.length) {
+    ctx.fillText(text.slice(0, cut), pad, H - 52);
+    ctx.fillText(text.slice(cut), pad, H - 26);
+  } else {
+    ctx.fillText(text, pad, H - 26);
+  }
 }
 
 /* IG：左貼文（4:5）右九宮格（3:4），一眼看出同一張照片被裁掉哪裡 */
@@ -1612,7 +1614,7 @@ async function exportIgGridBlob(cfg) {
   const cv = document.createElement('canvas');
   cv.width = W; cv.height = H;
   const ctx = cv.getContext('2d');
-  ctx.fillStyle = '#1B1B1B';
+  ctx.fillStyle = '#F4F1EB';
   ctx.fillRect(0, 0, W, H);
   try { await document.fonts.ready; } catch (e) { /* 字型未就緒不影響輸出 */ }
   stageHeader(ctx, cfg, pad, 'Instagram｜動態貼文 vs 個人檔案九宮格');
@@ -1621,9 +1623,9 @@ async function exportIgGridBlob(cfg) {
   if (ps) {
     drawCropped(ctx, 'post', { x: 0, y: 0, width: ps.output.width, height: ps.output.height }, pad, top, postW);
   } else {
-    ctx.fillStyle = '#0A0A0A'; ctx.fillRect(pad, top, postW, postH);
+    ctx.fillStyle = '#E9E5DC'; ctx.fillRect(pad, top, postW, postH);
   }
-  ctx.fillStyle = '#CBC8C1';
+  ctx.fillStyle = '#46433E';
   ctx.font = '400 19px "Noto Sans TC", sans-serif';
   ctx.fillText('動態貼文　4:5 完整顯示', pad, top + postH + 34);
 
@@ -1638,11 +1640,11 @@ async function exportIgGridBlob(cfg) {
         { x: Math.round((ps.output.width - cw) / 2), y: 0, width: cw, height: ps.output.height },
         cx, cy, cellW);
     } else {
-      ctx.fillStyle = '#232323';
+      ctx.fillStyle = '#E9E5DC';
       ctx.fillRect(cx, cy, cellW, cellH);
     }
   }
-  ctx.fillStyle = '#C9A96E';
+  ctx.fillStyle = '#93702C';
   ctx.font = '400 19px "Noto Sans TC", sans-serif';
   ctx.fillText('個人檔案九宮格　3:4 左右再被裁', gx, top + gridH + 34);
 
@@ -1668,7 +1670,7 @@ async function exportYtChannelBlob(cfg) {
   const cv = document.createElement('canvas');
   cv.width = W; cv.height = H;
   const ctx = cv.getContext('2d');
-  ctx.fillStyle = '#1B1B1B';
+  ctx.fillStyle = '#F4F1EB';
   ctx.fillRect(0, 0, W, H);
   try { await document.fonts.ready; } catch (e) { /* 字型未就緒不影響輸出 */ }
   stageHeader(ctx, cfg, pad, 'YouTube 頻道橫幅｜同一張圖，三種裝置看到的範圍');
@@ -1676,14 +1678,14 @@ async function exportYtChannelBlob(cfg) {
   let y = 170;
   rows.forEach(({ d, dw, dh }) => {
     if (bs) drawCropped(ctx, 'banner', d.crop, pad, y, dw);
-    else { ctx.fillStyle = '#0A0A0A'; ctx.fillRect(pad, y, dw, dh); }
-    ctx.strokeStyle = 'rgba(245,241,232,0.18)';
+    else { ctx.fillStyle = '#E9E5DC'; ctx.fillRect(pad, y, dw, dh); }
+    ctx.strokeStyle = 'rgba(0,0,0,0.14)';
     ctx.lineWidth = 1;
     ctx.strokeRect(pad + 0.5, y + 0.5, dw - 1, dh - 1);
-    ctx.fillStyle = '#F5F1E8';
+    ctx.fillStyle = '#1D1C1A';
     ctx.font = '400 22px "Noto Sans TC", sans-serif';
     ctx.fillText(d.label, pad, y + dh + 32);
-    ctx.fillStyle = '#9E9A92';
+    ctx.fillStyle = '#6F6B64';
     ctx.font = '400 18px "Noto Sans TC", sans-serif';
     ctx.fillText(d.note, pad + 80, y + dh + 32);
     y += dh + 76;
@@ -1707,38 +1709,38 @@ async function exportGbpCardBlob(cfg) {
   const cv = document.createElement('canvas');
   cv.width = W; cv.height = H;
   const ctx = cv.getContext('2d');
-  ctx.fillStyle = '#1B1B1B';
+  ctx.fillStyle = '#F4F1EB';
   ctx.fillRect(0, 0, W, H);
   try { await document.fonts.ready; } catch (e) { /* 字型未就緒不影響輸出 */ }
   stageHeader(ctx, cfg, pad, 'Google 商家檔案｜搜尋資訊卡示意');
 
   if (cs) drawCropped(ctx, 'cover', { x: 0, y: 0, width: cs.output.width, height: cs.output.height }, pad, top, cardW);
-  else { ctx.fillStyle = '#0A0A0A'; ctx.fillRect(pad, top, cardW, coverH); }
+  else { ctx.fillStyle = '#E9E5DC'; ctx.fillRect(pad, top, cardW, coverH); }
 
-  ctx.fillStyle = '#232323';
+  ctx.fillStyle = '#FFFFFF';
   ctx.fillRect(pad, top + coverH, cardW, bodyH);
   const lr = 46, lcx = pad + 40 + lr, lcy = top + coverH + 75;
   ctx.save();
   ctx.beginPath(); ctx.arc(lcx, lcy, lr, 0, Math.PI * 2); ctx.clip();
   if (state.assets.logo) ctx.drawImage(renderCropCanvas('logo', lr * 2, lr * 2), lcx - lr, lcy - lr);
-  else { ctx.fillStyle = '#121212'; ctx.fillRect(lcx - lr, lcy - lr, lr * 2, lr * 2); }
+  else { ctx.fillStyle = '#E9E5DC'; ctx.fillRect(lcx - lr, lcy - lr, lr * 2, lr * 2); }
   ctx.restore();
 
   const tx = lcx + lr + 28;
-  ctx.fillStyle = '#F5F1E8';
+  ctx.fillStyle = '#1D1C1A';
   ctx.font = '400 30px "Noto Serif TC", serif';
   ctx.fillText(state.name.trim() || cfg.placeholder.name, tx, lcy - 8);
-  ctx.fillStyle = '#CBC8C1';
+  ctx.fillStyle = '#46433E';
   ctx.font = '400 20px "Noto Sans TC", sans-serif';
   ctx.fillText(state.headline.trim() || cfg.placeholder.headline, tx, lcy + 24);
-  ctx.fillStyle = '#9E9A92';
+  ctx.fillStyle = '#6F6B64';
   ctx.font = '400 18px "Noto Sans TC", sans-serif';
   ctx.fillText(cfg.placeholder.meta, tx, lcy + 54);
 
   if (cs && narrowW > 160) {
     const nx = pad + cardW + 60;
     const nh = drawCropped(ctx, 'cover', cs.mobile_crop, nx, top, narrowW);
-    ctx.fillStyle = '#C9A96E';
+    ctx.fillStyle = '#93702C';
     ctx.font = '400 19px "Noto Sans TC", sans-serif';
     ctx.fillText('窄版面裁切（保守估計）', nx, top + nh + 34);
   }
@@ -1750,42 +1752,50 @@ async function exportGbpCardBlob(cfg) {
 async function exportResumeCardBlob(cfg) {
   const W = 1600;
   const pad = 70;
-  const rowH = 460;
-  const H = pad * 2 + rowH * state.queue.length;
+  const ph = 370;            // 左側照片高度
+  const gap = 60;
+  // 每列高度要容下右側的 1:1 實際尺寸圖，否則會壓到下一列與底部說明
+  const rows = state.queue.map((slotId) => {
+    const s = slotSpec(slotId);
+    const px = (cfg.actual_size || {})[slotId];
+    const ah = px && state.assets[slotId] ? Math.round(px * s.output.height / s.output.width) : 0;
+    return Math.max(ph, ah ? 240 + ah : 200) + gap;
+  });
+  const tops = rows.map((_, i) => pad + rows.slice(0, i).reduce((a, b) => a + b, 0));
+  const H = pad * 2 + rows.reduce((a, b) => a + b, 0);
 
   const cv = document.createElement('canvas');
   cv.width = W; cv.height = H;
   const ctx = cv.getContext('2d');
-  ctx.fillStyle = '#1B1B1B';
+  ctx.fillStyle = '#F4F1EB';
   ctx.fillRect(0, 0, W, H);
 
   try { await document.fonts.ready; } catch (e) { /* 字型未就緒不影響輸出 */ }
 
   state.queue.forEach((slotId, i) => {
     const s = slotSpec(slotId);
-    const top = pad + rowH * i;
-    const ph = rowH - 90;
+    const top = tops[i];
     const pw = Math.round(ph * s.output.width / s.output.height);
 
     if (state.assets[slotId]) {
       ctx.drawImage(renderCropCanvas(slotId, pw, ph), pad, top);
     } else {
-      ctx.fillStyle = '#0A0A0A';
+      ctx.fillStyle = '#E9E5DC';
       ctx.fillRect(pad, top, pw, ph);
     }
 
     const tx = pad + pw + 60;
     ctx.textBaseline = 'alphabetic';
-    ctx.fillStyle = '#CDB283';
+    ctx.fillStyle = '#8A6A33';
     ctx.font = '400 24px "Noto Sans TC", sans-serif';
     ctx.fillText(`${s.display_name}　${s.output.width}×${s.output.height}`, tx, top + 40);
-    ctx.fillStyle = '#F5F1E8';
+    ctx.fillStyle = '#1D1C1A';
     ctx.font = '400 44px "Noto Serif TC", serif';
     ctx.fillText(state.name.trim() || cfg.placeholder.name, tx, top + 108);
-    ctx.fillStyle = '#CBC8C1';
+    ctx.fillStyle = '#46433E';
     ctx.font = '400 26px "Noto Serif TC", serif';
     ctx.fillText(state.headline.trim() || cfg.placeholder.headline, tx, top + 156);
-    ctx.fillStyle = '#9E9A92';
+    ctx.fillStyle = '#6F6B64';
     ctx.font = '400 21px "Noto Sans TC", sans-serif';
     ctx.fillText(cfg.placeholder.meta, tx, top + 200);
 
@@ -1794,13 +1804,13 @@ async function exportResumeCardBlob(cfg) {
     if (px && state.assets[slotId]) {
       const ah = Math.round(px * s.output.height / s.output.width);
       ctx.drawImage(renderCropCanvas(slotId, px, ah), tx, top + 240);
-      ctx.fillStyle = '#9E9A92';
+      ctx.fillStyle = '#6F6B64';
       ctx.font = '400 19px "Noto Sans TC", sans-serif';
       ctx.fillText(`平台實際顯示尺寸 ${px}×${ah}px`, tx + px + 20, top + 240 + ah / 2);
     }
   });
 
-  ctx.fillStyle = '#9E9A92';
+  ctx.fillStyle = '#6F6B64';
   ctx.font = '400 19px "Noto Sans TC", sans-serif';
   ctx.fillText(cfg.disclaimer, pad, H - 26);
 
@@ -1821,14 +1831,14 @@ async function exportProfileHeaderBlob(cfg) {
   const cv = document.createElement('canvas');
   cv.width = W; cv.height = H;
   const ctx = cv.getContext('2d');
-  ctx.fillStyle = '#1B1B1B';
+  ctx.fillStyle = '#F4F1EB';
   ctx.fillRect(0, 0, W, H);
 
   if (state.assets.banner) {
     const bc = renderCropCanvas('banner', W, bandH);
     ctx.drawImage(bc, 0, 0);
   } else {
-    ctx.fillStyle = '#0A0A0A';
+    ctx.fillStyle = '#E9E5DC';
     ctx.fillRect(0, 0, W, bandH);
   }
 
@@ -1839,7 +1849,7 @@ async function exportProfileHeaderBlob(cfg) {
     ctx.save();
     ctx.beginPath();
     ctx.arc(cx, cy, avD / 2 + 5, 0, Math.PI * 2);
-    ctx.fillStyle = '#1B1B1B';
+    ctx.fillStyle = '#F4F1EB';
     ctx.fill();
     ctx.beginPath();
     ctx.arc(cx, cy, avD / 2, 0, Math.PI * 2);
@@ -1851,13 +1861,13 @@ async function exportProfileHeaderBlob(cfg) {
   try { await document.fonts.ready; } catch (e) { /* 字型未就緒不影響輸出 */ }
   const baseY = bandH + below + 56;
   ctx.textBaseline = 'alphabetic';
-  ctx.fillStyle = '#F5F1E8';
+  ctx.fillStyle = '#1D1C1A';
   ctx.font = '400 42px "Noto Serif TC", serif';
   ctx.fillText(state.name.trim() || cfg.placeholder.name, avL, baseY);
-  ctx.fillStyle = '#CBC8C1';
+  ctx.fillStyle = '#46433E';
   ctx.font = '400 24px "Noto Serif TC", serif';
   ctx.fillText(state.headline.trim() || cfg.placeholder.headline, avL, baseY + 44);
-  ctx.fillStyle = '#9E9A92';
+  ctx.fillStyle = '#6F6B64';
   ctx.font = '400 19px "Noto Sans TC", sans-serif';
   ctx.fillText(cfg.disclaimer, avL, H - 26);
 
