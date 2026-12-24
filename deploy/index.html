@@ -6,13 +6,13 @@
   <title>影像部署模擬器｜CHUN.EN Visual OS</title>
   <meta name="robots" content="noindex, nofollow" />
   <meta name="description" content="在正式部署之前，先確認這張影像進入真實商務場景後，是否仍然準確傳達你的角色與專業。" />
-  <meta name="theme-color" content="#121212" />
+  <meta name="theme-color" content="#F4F1EB" />
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Cormorant+Garamond:wght@400;500&family=Noto+Serif+TC:wght@300;400;600&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="app.css?v=202612241500" />
+  <link rel="stylesheet" href="app.css?v=202612241900" />
 </head>
 <body>
 
@@ -124,13 +124,14 @@
           </div>
           <div class="pnl-block">
             <h3>尺寸檢查</h3>
+            <!-- 結論在前、明細在後：先看「能不能用」，數字給要細看的人 -->
+            <div class="status-chip" id="statusChip" data-tone="idle">還沒放照片</div>
+            <p class="status-msg" id="statusMsg">放上照片後，馬上檢查尺寸夠不夠這個版位用。</p>
             <div class="res-rows">
               <div class="res-row"><span>原始圖片</span><b id="resSource">－</b></div>
               <div class="res-row"><span>裁切後實際尺寸</span><b id="resEffective">－</b></div>
               <div class="res-row"><span>輸出尺寸</span><b id="resOutput">－</b></div>
             </div>
-            <div class="status-chip" id="statusChip" data-tone="idle">還沒放照片</div>
-            <p class="status-msg" id="statusMsg">放上照片後，馬上檢查尺寸夠不夠這個版位用。</p>
             <p class="visually-hidden" id="srStatus" role="status"></p>
           </div>
         </div>
@@ -226,6 +227,6 @@
 <input type="file" id="filePicker" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif" hidden />
 
 <script src="/consent.js?v=202612161100" defer></script>
-<script src="app.js?v=202612241500" defer></script>
+<script src="app.js?v=202612241900" defer></script>
 </body>
 </html>

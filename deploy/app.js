@@ -723,7 +723,7 @@ function judge(effW, s) {
   const t = s.resolution_tiers;
   const st = SPECS.index.resolution_status;
   const need = s.output.width;
-  if (effW >= t.good) return { tone: st.good.tone, label: st.good.label, msg: `裁切後寬 ${effW}px，比這個版位需要的 ${need}px 多，尺寸夠用。` };
+  if (effW >= t.good) return { tone: st.good.tone, label: st.good.label, msg: `尺寸夠用：裁切後寬 ${effW}px，這個版位只需要 ${need}px。` };
   if (effW >= t.acceptable) return { tone: st.acceptable.tone, label: st.acceptable.label, msg: `裁切後只保留 ${effW}px，此版位建議至少 ${need}px。手機可接受，桌面可能略糊。請減少放大比例，或更換原始檔。` };
   if (effW >= t.poor) return { tone: st.poor.tone, label: st.poor.label, msg: `裁切後只保留 ${effW}px，低於此版位建議的 ${need}px。請減少放大比例，或更換解析度更高的原始檔。` };
   return { tone: st.unusable.tone, label: st.unusable.label, msg: `裁切後只保留 ${effW}px，低於最低需求 ${s.minimum_effective.width}px。請減少放大比例，或更換原始檔。` };
