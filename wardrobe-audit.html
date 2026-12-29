@@ -24,7 +24,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+TC:wght@300;400;500&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="standalone-a.css?v=202612111900" />
   <style>
-    .cw-demo{margin-top:clamp(48px,6vw,80px)}
+    .cw-demo{scroll-margin-top:90px;margin-top:clamp(48px,6vw,80px)}
     .cw-demo h3{font-size:clamp(1.3rem,2vw,1.55rem);margin-bottom:.8rem}
     .cw-lead{margin:0 0 1.4rem}
     .cw-tabs{display:flex;gap:.6rem;margin-bottom:1.6rem}
@@ -32,7 +32,7 @@
     .cw-tabs label{min-height:44px;display:inline-flex;align-items:center;padding:0 1.3em;border:1px solid var(--ink);color:var(--ink);cursor:pointer;font-size:.95rem;letter-spacing:.06em}
     #cw-w:checked~.cw-tab-w,#cw-m:checked~.cw-tab-m{background:var(--ink);color:#F7F2EB}
     .cw-tabs input:focus-visible+label{outline:2px solid var(--accent);outline-offset:3px}
-    .cw-set{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,3vw,40px)}
+    .cw-set{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2.2vw,32px)}
     .cw-set-m{display:none}
     .cw-demo:has(#cw-m:checked) .cw-set-w{display:none}
     .cw-demo:has(#cw-m:checked) .cw-set-m{display:grid}
@@ -41,7 +41,7 @@
     .cw-fig figcaption{margin-top:1rem;font-size:.98rem;line-height:1.8;color:var(--ink-2)}
     .cw-fig figcaption b{display:block;font-family:var(--serif);font-weight:400;color:var(--ink);font-size:1.08rem;margin-bottom:.2rem}
     .cw-note{margin:1.6rem 0 0;font-size:.88rem;color:var(--ink-2);opacity:.85}
-    @media (max-width:760px){.cw-set{grid-template-columns:repeat(3,62%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.6rem}.cw-fig{scroll-snap-align:start}}
+    @media (max-width:1000px){.cw-set{grid-template-columns:repeat(4,min(62%,280px));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.6rem}.cw-fig{scroll-snap-align:start}}
   </style>
 </head>
 <body>
@@ -176,24 +176,26 @@
       <h2>做完會拿到什麼？</h2>
       <div class="get-grid">
         <div class="get"><h3>下次買衣服前，先知道缺什麼。</h3><p>顧問會給你一份單品清單，寫清楚哪些直接留著穿、哪些改一下就好、真正缺的是哪幾件。</p></div>
-        <div class="get"><h3>出門前打開手機就能挑。</h3><p>顧問整理的單品照片與整套搭配都收在雲端衣櫥裡。單品依上衣、褲子、鞋子、帽子與配件分類，整套搭配標好適合的場合。之後買了新衣服，也能自己拍照加進去，和原有單品一起搭配。</p></div>
+        <div class="get"><h3>出門前打開手機就能挑。</h3><p>顧問整理的單品照片與整套穿搭，都收在雲端衣櫥裡。之後自己買了新衣服，可以拍照加進去；請我們代購的衣服，我們會幫你放進去。你也可以自己挑幾件搭成一套，存起來<span class="nw">下次穿。</span></p></div>
       </div>
-      <div class="cw-demo">
-        <h3>雲端衣櫥打開看得到什麼？</h3>
-        <p class="cw-lead">打開雲端衣櫥，可以看整套搭配、依類別找單品，也能依<span class="nw">場合挑一套。</span></p>
+      <div class="cw-demo" id="cloud-wardrobe">
+        <h3>服務結束後，<span class="nw">雲端衣櫥怎麼用？</span></h3>
+        <p class="cw-lead">雲端衣櫥可以幫你找衣服、照場合或天氣挑穿搭，在 CHUN.EN 量過身的客人還能查尺寸。服務結束後，客人最常卡在<span class="nw">下面四件事。</span></p>
         <div class="cw-tabs" role="radiogroup" aria-label="切換示範">
           <input type="radio" name="cw" id="cw-w" checked><label class="cw-tab-w" for="cw-w">女裝示範</label>
           <input type="radio" name="cw" id="cw-m"><label class="cw-tab-m" for="cw-m">男裝示範</label>
         </div>
         <div class="cw-set cw-set-w">
-          <figure class="cw-fig"><img src="assets/gallery/wardrobe-audit/cloud-wardrobe-w-1-v4-780.webp" width="780" height="1360" loading="lazy" decoding="async" alt="手機畫面：雲端衣櫥裡一套女裝休閒日常搭配，上方是穿搭照，下方是卡其色短版風衣、藍白細條紋襯衫與淺藍直筒牛仔褲等單品。"><figcaption><b>整套搭配</b>上面是穿起來的樣子，下面是這套用到<span class="nw">的每一件。</span></figcaption></figure>
-          <figure class="cw-fig"><img src="assets/gallery/wardrobe-audit/cloud-wardrobe-w-2-v3-780.webp" width="780" height="1360" loading="lazy" decoding="async" alt="手機畫面：雲端衣櫥的女裝單品分類，列出西裝外套、風衣、皮夾克、襯衫、針織衫、長褲與鞋子等單品照片。"><figcaption><b>單品分類</b>衣服按類別分開放，要找哪一件，點進那一類<span class="nw">就看得到。</span></figcaption></figure>
-          <figure class="cw-fig"><img src="assets/gallery/wardrobe-audit/cloud-wardrobe-w-3-v4-780.webp" width="780" height="1360" loading="lazy" decoding="async" alt="手機畫面：雲端衣櫥的女裝場合快選，可依商務正式、商務休閒、休閒日常、約會篩選搭配組合，每套顯示用到的單品。"><figcaption><b>場合快選</b>選今天要去的場合，適合的幾套就<span class="nw">排在一起。</span></figcaption></figure>
+          <figure class="cw-fig"><img src="assets/gallery/wardrobe-audit/cloud-wardrobe-w-1-v5-780.webp" width="780" height="1360" loading="lazy" decoding="async" alt="手機畫面：雲端衣櫥的女裝單品分類，列出西裝外套、緞面襯衫、西褲、風衣、條紋襯衫、牛仔褲與鞋子的照片。"><figcaption><b>忘記有什麼衣服</b>衣服按類別分開放。想找褲子，點進「褲子」，有哪幾件<span class="nw">一次看完。</span></figcaption></figure>
+          <figure class="cw-fig"><img src="assets/gallery/wardrobe-audit/cloud-wardrobe-w-2-v5-780.webp" width="780" height="1360" loading="lazy" decoding="async" alt="手機畫面：雲端衣櫥的女裝搭配組合，選了「商務休閒」，列出燕麥西裝配黑寬褲、駝色外套配同色寬褲兩套。"><figcaption><b>忘記怎麼搭</b>選好今天要去的場合，就會列出顧問幫你配好的<span class="nw">整套穿搭。</span></figcaption></figure>
+          <figure class="cw-fig"><img src="assets/gallery/wardrobe-audit/cloud-wardrobe-w-3-v5-780.webp" width="780" height="1360" loading="lazy" decoding="async" alt="手機畫面：雲端衣櫥的女裝示範的量身檔案，列出身高、體重、肩寬與胸圍等尺寸，數字為示範。"><figcaption><b>買衣服不知道尺寸</b>如果你做過形象策略企劃、量過身，打開「量身檔案」，就能拿自己的尺寸對照商品的<span class="nw">尺寸表。</span></figcaption></figure>
+          <figure class="cw-fig"><img src="assets/gallery/wardrobe-audit/cloud-wardrobe-w-4-v5-780.webp" width="780" height="1360" loading="lazy" decoding="async" alt="手機畫面：雲端衣櫥的女裝天氣推薦，臺中市 16 到 25 度、多雲，系統建議卡其短風衣配黑色寬版西褲。"><figcaption><b>忽冷忽熱怎麼穿</b>選好地區和場合，系統會看今天或明天的天氣，從你的衣櫥裡推薦<span class="nw">幾套穿搭。</span></figcaption></figure>
         </div>
         <div class="cw-set cw-set-m">
-          <figure class="cw-fig"><img src="assets/gallery/wardrobe-audit/cloud-wardrobe-m-1-v4-780.webp" width="780" height="1360" loading="lazy" decoding="async" alt="手機畫面：雲端衣櫥裡一套男裝休閒日常搭配，上方是穿搭照，下方是駝色麂皮短版夾克、白色圓領T恤與卡其色打褶寬褲等單品。"><figcaption><b>整套搭配</b>上面是穿起來的樣子，下面是這套用到<span class="nw">的每一件。</span></figcaption></figure>
-          <figure class="cw-fig"><img src="assets/gallery/wardrobe-audit/cloud-wardrobe-m-2-v3-780.webp" width="780" height="1360" loading="lazy" decoding="async" alt="手機畫面：雲端衣櫥的男裝單品分類，列出西裝外套、麂皮夾克、工裝夾克、POLO 衫、襯衫、寬褲與鞋子等單品照片。"><figcaption><b>單品分類</b>衣服按類別分開放，要找哪一件，點進那一類<span class="nw">就看得到。</span></figcaption></figure>
-          <figure class="cw-fig"><img src="assets/gallery/wardrobe-audit/cloud-wardrobe-m-3-v4-780.webp" width="780" height="1360" loading="lazy" decoding="async" alt="手機畫面：雲端衣櫥的男裝場合快選，可依商務休閒、休閒日常、約會、旅行度假篩選搭配組合，每套顯示用到的單品。"><figcaption><b>場合快選</b>選今天要去的場合，適合的幾套就<span class="nw">排在一起。</span></figcaption></figure>
+          <figure class="cw-fig"><img src="assets/gallery/wardrobe-audit/cloud-wardrobe-m-1-v5-780.webp" width="780" height="1360" loading="lazy" decoding="async" alt="手機畫面：雲端衣櫥的男裝單品分類，列出雙排釦西裝外套、POLO 衫、寬版西褲、麂皮夾克、T 恤與鞋子的照片。"><figcaption><b>忘記有什麼衣服</b>衣服按類別分開放。想找褲子，點進「褲子」，有哪幾件<span class="nw">一次看完。</span></figcaption></figure>
+          <figure class="cw-fig"><img src="assets/gallery/wardrobe-audit/cloud-wardrobe-m-2-v5-780.webp" width="780" height="1360" loading="lazy" decoding="async" alt="手機畫面：雲端衣櫥的男裝搭配組合，選了「商務休閒」，列出棕色西裝配灰褐寬褲、黑西裝配古巴領襯衫兩套。"><figcaption><b>忘記怎麼搭</b>選好今天要去的場合，就會列出顧問幫你配好的<span class="nw">整套穿搭。</span></figcaption></figure>
+          <figure class="cw-fig"><img src="assets/gallery/wardrobe-audit/cloud-wardrobe-m-3-v5-780.webp" width="780" height="1360" loading="lazy" decoding="async" alt="手機畫面：雲端衣櫥的男裝示範的量身檔案，列出身高、體重、肩寬與胸圍等尺寸，數字為示範。"><figcaption><b>買衣服不知道尺寸</b>如果你做過形象策略企劃、量過身，打開「量身檔案」，就能拿自己的尺寸對照商品的<span class="nw">尺寸表。</span></figcaption></figure>
+          <figure class="cw-fig"><img src="assets/gallery/wardrobe-audit/cloud-wardrobe-m-4-v5-780.webp" width="780" height="1360" loading="lazy" decoding="async" alt="手機畫面：雲端衣櫥的男裝天氣推薦，臺中市 16 到 25 度、多雲，系統建議駝色麂皮夾克配黑色寬版西褲。"><figcaption><b>忽冷忽熱怎麼穿</b>選好地區和場合，系統會看今天或明天的天氣，從你的衣櫥裡推薦<span class="nw">幾套穿搭。</span></figcaption></figure>
         </div>
         <p class="cw-note">這是示範畫面，不是客<span class="nw">人的衣櫥。</span></p>
       </div>
@@ -270,6 +272,7 @@
         <details><summary><span class="q">哪些衣服要留、要不要淘汰，誰決定？</span></summary><div class="a">你決定。顧問會說明每一類衣服適不適合你現在的場合與身形，最後留下哪些<span class="nw">由你決定。</span></div></details>
         <details><summary><span class="q">男生可以做衣櫥健檢嗎？</span></summary><div class="a">可以，內容和費用都一樣。男士常見的情況與其他服務，整理在〈<a href="men.html">男士形象顧問</a>〉頁。</div></details>
         <details><summary><span class="q">不在台中，也可以到府嗎？</span></summary><div class="a">可以。衣櫥健檢全台都可以到府，實際費用依地點確認。</div></details>
+        <details><summary><span class="q">雲端衣櫥可以依天氣幫我挑衣服嗎？</span></summary><div class="a">可以，雲端衣櫥會依今天或明天的天氣和你要去的場合，推薦幾套穿搭。系統參考中央氣象署的天氣資料，用你衣櫥裡現有的衣服搭配。自己拍照加進去的衣服，只要你同意讓 AI 辨認款式，也會一起列入搭配。推薦的穿搭給你參考，實際合不合適還是<span class="nw">以試穿為準。</span></div></details>
       </div>
     </div>
   </section>
@@ -390,7 +393,8 @@
       {"@type":"Question","name":"40 歲前後想重新調整穿搭，又不想穿得太正式，以前的衣服要整個換掉嗎？","acceptedAnswer":{"@type":"Answer","text":"40 歲前後重新調整穿搭，先不用急著把衣櫃整個換掉。有些衣服還穿得下，只是以前習慣整套穿，現在看起來太正式。這類衣服可以先拆開搭，例如以前配西裝褲的外套，改配平常穿的褲子，看看出門時會不會比較自在。穿起來真的不合身的，再看能不能修改。衣櫥健檢當天，顧問會陪你一件一件試，找出還能怎麼搭。"}},
       {"@type":"Question","name":"哪些衣服要留、要不要淘汰，誰決定？","acceptedAnswer":{"@type":"Answer","text":"你決定。顧問會說明每一類衣服適不適合你現在的場合與身形，最後留下哪些由你決定。"}},
       {"@type":"Question","name":"男生可以做衣櫥健檢嗎？","acceptedAnswer":{"@type":"Answer","text":"可以，內容和費用都一樣。男士常見的情況與其他服務，整理在〈男士形象顧問〉頁。"}},
-      {"@type":"Question","name":"不在台中，也可以到府嗎？","acceptedAnswer":{"@type":"Answer","text":"可以。衣櫥健檢全台都可以到府，實際費用依地點確認。"}}
+      {"@type":"Question","name":"不在台中，也可以到府嗎？","acceptedAnswer":{"@type":"Answer","text":"可以。衣櫥健檢全台都可以到府，實際費用依地點確認。"}},
+      {"@type":"Question","name":"雲端衣櫥可以依天氣幫我挑衣服嗎？","acceptedAnswer":{"@type":"Answer","text":"可以，雲端衣櫥會依今天或明天的天氣和你要去的場合，推薦幾套穿搭。系統參考中央氣象署的天氣資料，用你衣櫥裡現有的衣服搭配。自己拍照加進去的衣服，只要你同意讓 AI 辨認款式，也會一起列入搭配。推薦的穿搭給你參考，實際合不合適還是以試穿為準。"}}
     ]
   }
   </script>
